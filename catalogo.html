@@ -1,0 +1,2732 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MundoKids | Catálogo (Compra)</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237fb0c8'/%3E%3Cstop offset='1' stop-color='%235f9fbf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='28' font-weight='900' fill='white'%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fbfaf8;
+        --surface: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --primary: #7fb0c8;
+        --primary-strong: #5f9fbf;
+        --border: rgba(31, 41, 55, 0.12);
+        --shadow: 0 14px 40px rgba(31, 41, 55, 0.12);
+        --shadow-soft: 0 10px 30px rgba(31, 41, 55, 0.08);
+        --radius: 18px;
+        --radius-lg: 26px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        background: rgba(251, 250, 248, 0.85);
+        border-bottom: 1px solid var(--border);
+        padding-top: 20px;
+        padding-bottom: 18px;
+      }
+
+      .container {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      nav {
+        padding: 18px 18px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(127, 176, 200, 1), rgba(127, 176, 200, 0.5));
+        display: grid;
+        place-items: center;
+        color: white;
+        box-shadow: 0 10px 24px rgba(127, 176, 200, 0.35);
+        font-weight: 900;
+      }
+
+      .nav-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+        flex: 1;
+      }
+
+      .nav-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .nav-links a:hover {
+        border-color: var(--border);
+        background: rgba(255, 255, 255, 0.7);
+        color: var(--text);
+      }
+
+      .nav-links a[aria-current="page"] {
+        color: var(--text);
+      }
+
+      .nav-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 14px 30px rgba(127, 176, 200, 0.35);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-strong);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.7);
+        border-color: var(--border);
+        color: var(--text);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.95);
+      }
+
+      .btn-sm {
+        padding: 9px 12px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .btn-wide {
+        width: 100%;
+      }
+
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.8);
+        display: grid;
+        place-items: center;
+        color: rgba(31, 41, 55, 0.75);
+        cursor: pointer;
+        position: relative;
+      }
+
+      .icon-btn .badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: rgba(31, 41, 55, 0.95);
+        color: white;
+        font-size: 11px;
+        display: grid;
+        place-items: center;
+        border: 2px solid var(--bg);
+        font-weight: 900;
+      }
+
+      .user-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.8);
+        cursor: pointer;
+      }
+
+      .avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background: rgba(127, 176, 200, 0.25);
+        color: rgba(31, 41, 55, 0.85);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 12px;
+      }
+
+      .user-name {
+        font-weight: 900;
+        font-size: 13px;
+        color: rgba(31, 41, 55, 0.9);
+      }
+
+      .user-menu-wrap {
+        position: relative;
+      }
+
+      .user-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        width: 220px;
+        border-radius: 16px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: var(--shadow-soft);
+        padding: 8px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .user-menu[hidden] {
+        display: none;
+      }
+
+      .menu-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(31, 41, 55, 0.1);
+        background: rgba(251, 250, 248, 0.9);
+        color: var(--text);
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .menu-item:hover {
+        background: white;
+      }
+
+      .menu-item.danger {
+        border-color: rgba(239, 68, 68, 0.22);
+        background: rgba(254, 242, 242, 0.95);
+        color: rgba(185, 28, 28, 1);
+      }
+
+      .menu-item.danger:hover {
+        background: rgba(254, 226, 226, 0.95);
+      }
+
+      main {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 40px 18px 80px;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        font-size: clamp(26px, 3.2vw, 40px);
+        font-weight: 500;
+      }
+
+      .muted {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .catalog-head {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      .catalog-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 26px;
+        align-items: start;
+      }
+
+      .catalog-sidebar {
+        padding: 18px;
+      }
+
+      .filter-group {
+        display: grid;
+        gap: 10px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+      }
+
+      .filter-group:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 0;
+      }
+
+      .filter-title {
+        font-size: 12px;
+        font-weight: 900;
+        color: var(--text);
+      }
+
+      .checklist-mini {
+        display: grid;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .checkline {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .checkline input {
+        width: 14px;
+        height: 14px;
+      }
+
+      .dots {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.14);
+        background: #fff;
+        padding: 0;
+        cursor: pointer;
+        position: relative;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      }
+
+      .dot.is-active {
+        outline: 4px solid rgba(127, 176, 200, 0.28);
+        outline-offset: 2px;
+      }
+
+      .dot.is-active::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        mix-blend-mode: soft-light;
+      }
+
+      .dot::after {
+        content: attr(aria-label);
+        position: absolute;
+        left: 50%;
+        top: calc(100% + 8px);
+        transform: translateX(-50%);
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+        color: rgba(31, 41, 55, 0.9);
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        box-shadow: var(--shadow-soft);
+        padding: 6px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .dot:hover::after,
+      .dot:focus-visible::after,
+      .dot.is-active::after {
+        opacity: 1;
+      }
+
+      .dot:focus-visible {
+        outline: 4px solid rgba(127, 176, 200, 0.35);
+        outline-offset: 3px;
+      }
+
+      .sizes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .size {
+        min-width: 34px;
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.8);
+        font-size: 12px;
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+
+      .size.is-active {
+        border-color: rgba(127, 176, 200, 0.55);
+        box-shadow: 0 0 0 4px rgba(127, 176, 200, 0.2);
+        color: var(--text);
+      }
+
+      .catalog-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .chips {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      #active-chips {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.75);
+        color: var(--text);
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .sort {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .sort select {
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 999px;
+        padding: 8px 10px;
+        font: inherit;
+        color: var(--text);
+      }
+
+      .results-note {
+        margin: 8px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .catalog-card {
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(31, 41, 55, 0.1);
+        background: white;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .catalog-media {
+        position: relative;
+        padding: 14px;
+        background: rgba(0, 0, 0, 0.02);
+      }
+
+      .catalog-media img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 18px;
+        aspect-ratio: 4 / 4;
+        object-fit: cover;
+        cursor: zoom-in;
+      }
+
+      .badges {
+        position: absolute;
+        top: 22px;
+        left: 22px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+        padding: 6px 8px;
+        border-radius: 999px;
+        color: rgba(255, 255, 255, 0.95);
+        background: rgba(31, 41, 55, 0.82);
+      }
+
+      .badge.alt {
+        background: rgba(127, 176, 200, 0.95);
+      }
+
+      .badge.light {
+        background: rgba(217, 198, 176, 0.95);
+        color: rgba(31, 41, 55, 0.92);
+      }
+
+      .catalog-body {
+        padding: 12px 14px 14px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .catalog-title {
+        display: grid;
+        gap: 4px;
+      }
+
+      .catalog-title strong {
+        font-size: 13px;
+      }
+
+      .catalog-title span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .catalog-actions {
+        display: grid;
+        gap: 10px;
+      }
+
+      .buy-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .qty-select {
+        width: 100%;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        padding: 9px 10px;
+        font: inherit;
+        color: var(--text);
+        font-weight: 800;
+        font-size: 12px;
+      }
+
+      .pager {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 22px;
+      }
+
+      .page-btn {
+        min-width: 32px;
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.85);
+        color: var(--text);
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .page-btn.is-active {
+        background: rgba(31, 41, 55, 0.9);
+        color: white;
+        border-color: rgba(31, 41, 55, 0.9);
+      }
+
+      .page-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+      }
+
+      .lightbox[hidden] {
+        display: none;
+      }
+
+      .lightbox-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.6);
+      }
+
+      .lightbox-panel {
+        position: relative;
+        width: min(980px, calc(100vw - 28px));
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: white;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      }
+
+      .lightbox-panel img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 78vh;
+        object-fit: contain;
+        background: rgba(0, 0, 0, 0.02);
+      }
+
+      .lightbox-caption {
+        padding: 12px 14px 14px;
+        display: grid;
+        gap: 2px;
+      }
+
+      .lightbox-caption strong {
+        font-size: 14px;
+      }
+
+      .lightbox-caption span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.14);
+        background: rgba(255, 255, 255, 0.9);
+        cursor: pointer;
+        font-weight: 900;
+      }
+
+      .lightbox-close:hover {
+        background: white;
+      }
+
+      .cart {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .cart[hidden] {
+        display: none;
+      }
+
+      .cart-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.55);
+      }
+
+      .cart-panel {
+        position: relative;
+        margin-left: auto;
+        height: 100%;
+        width: min(440px, calc(100vw - 18px));
+        background: white;
+        border-left: 1px solid rgba(31, 41, 55, 0.12);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+
+      .cart-head {
+        padding: 14px 14px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+      }
+
+      .cart-head strong {
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+
+      .cart-close {
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.14);
+        background: rgba(255, 255, 255, 0.9);
+        cursor: pointer;
+        font-weight: 900;
+      }
+
+      .cart-close:hover {
+        background: white;
+      }
+
+      .cart-items {
+        padding: 14px;
+        overflow: auto;
+        display: grid;
+        gap: 12px;
+      }
+
+      .cart-empty {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .cart-item {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 12px;
+        border: 1px solid rgba(31, 41, 55, 0.1);
+        border-radius: 16px;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .cart-item img {
+        width: 72px;
+        height: 72px;
+        border-radius: 14px;
+        object-fit: cover;
+        border: 1px solid rgba(31, 41, 55, 0.08);
+        background: rgba(0, 0, 0, 0.02);
+      }
+
+      .cart-item-main {
+        display: grid;
+        gap: 6px;
+        align-content: start;
+      }
+
+      .cart-item-main strong {
+        font-size: 13px;
+        line-height: 1.15;
+      }
+
+      .cart-item-main .meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .cart-item-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .remove {
+        border: 0;
+        background: transparent;
+        color: rgba(239, 68, 68, 0.95);
+        font-weight: 900;
+        cursor: pointer;
+        padding: 0;
+        font-size: 12px;
+      }
+
+      .cart-foot {
+        padding: 14px;
+        border-top: 1px solid rgba(31, 41, 55, 0.08);
+        display: grid;
+        gap: 10px;
+        background: rgba(251, 250, 248, 0.7);
+      }
+
+      .cart-total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-weight: 900;
+        font-size: 13px;
+      }
+
+      .checkout {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        display: grid;
+        overflow: auto;
+        padding: 18px;
+        align-items: start;
+        justify-items: center;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .checkout[hidden] {
+        display: none;
+      }
+
+      .checkout-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.6);
+      }
+
+      .checkout-panel {
+        position: relative;
+        width: min(740px, calc(100vw - 24px));
+        border-radius: 20px;
+        background: white;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        height: min(calc(100vh - 36px), 820px);
+        margin: 0 auto;
+      }
+
+      .checkout-main {
+        padding: 18px;
+        border-right: 1px solid rgba(31, 41, 55, 0.08);
+        display: grid;
+        gap: 10px;
+        overflow: auto;
+        min-height: 0;
+      }
+
+      .checkout-side {
+        padding: 18px;
+        background: rgba(251, 250, 248, 0.85);
+        display: grid;
+        gap: 10px;
+        align-content: start;
+        overflow: auto;
+        min-height: 0;
+      }
+
+      .checkout-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .checkout-head strong {
+        font-size: 13px;
+        letter-spacing: -0.01em;
+      }
+
+      .checkout-close {
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.14);
+        background: rgba(255, 255, 255, 0.9);
+        cursor: pointer;
+        font-weight: 900;
+      }
+
+      .checkout-close:hover {
+        background: white;
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 9px;
+      }
+
+      .row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+
+      .field label {
+        font-size: 12px;
+        color: rgba(107, 114, 128, 0.95);
+        font-weight: 800;
+      }
+
+      .field input,
+      .field select {
+        height: 38px;
+        border-radius: 12px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: #ffffff;
+        padding: 0 12px;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .field input::placeholder {
+        color: rgba(107, 114, 128, 0.75);
+      }
+
+      .field input:disabled,
+      .field select:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .checkout-note {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .checkout-note.is-success {
+        color: rgba(22, 101, 52, 0.95);
+        font-weight: 900;
+      }
+
+      .checkout-note.is-error {
+        color: rgba(185, 28, 28, 0.95);
+        font-weight: 900;
+      }
+
+      .review-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 95;
+      }
+      .review-modal[hidden] {
+        display: none;
+      }
+      .review-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.55);
+        backdrop-filter: blur(6px);
+      }
+      .review-panel {
+        position: relative;
+        width: min(560px, calc(100vw - 28px));
+        margin: 8vh auto 0;
+        border-radius: 18px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 18px 50px rgba(15, 23, 42, 0.22);
+        overflow: hidden;
+      }
+      .review-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+      }
+      .review-close {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+        cursor: pointer;
+        font-weight: 900;
+      }
+      .review-body {
+        padding: 14px 16px 16px;
+        display: grid;
+        gap: 12px;
+      }
+      .review-field {
+        display: grid;
+        gap: 6px;
+      }
+      .review-field label {
+        font-size: 12px;
+        color: rgba(107, 114, 128, 0.95);
+        font-weight: 800;
+      }
+      .review-field select,
+      .review-field textarea {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: #ffffff;
+        padding: 10px 12px;
+        font: inherit;
+        font-weight: 800;
+        color: var(--text);
+        outline: none;
+      }
+      .review-field textarea {
+        min-height: 110px;
+        resize: vertical;
+        font-weight: 700;
+      }
+      .review-note {
+        padding: 0 16px 14px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .review-note.is-success {
+        color: rgba(22, 101, 52, 0.95);
+        font-weight: 900;
+      }
+      .review-note.is-error {
+        color: rgba(185, 28, 28, 0.95);
+        font-weight: 900;
+      }
+      .review-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 12px 16px 16px;
+        border-top: 1px solid rgba(31, 41, 55, 0.08);
+      }
+
+      .checkout-actions {
+        position: sticky;
+        bottom: 0;
+        margin-top: 2px;
+        padding-top: 10px;
+        background: linear-gradient(to top, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.86));
+        border-top: 1px solid rgba(31, 41, 55, 0.06);
+        display: grid;
+        gap: 10px;
+      }
+
+      .summary {
+        border: 1px solid rgba(31, 41, 55, 0.1);
+        border-radius: 16px;
+        padding: 12px;
+        background: #ffffff;
+        display: grid;
+        gap: 10px;
+      }
+
+      .summary-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-weight: 900;
+        font-size: 13px;
+      }
+
+      .summary-row span:first-child {
+        color: rgba(107, 114, 128, 0.95);
+        font-weight: 800;
+      }
+
+      .section-title {
+        font-size: 12px;
+        font-weight: 900;
+        color: rgba(31, 41, 55, 0.75);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      @media (max-width: 820px) {
+        .checkout-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .checkout-main {
+          border-right: 0;
+          border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+        }
+      }
+
+      @media (max-width: 900px) {
+        nav {
+          flex-wrap: wrap;
+          padding: 18px 18px 16px;
+        }
+
+        .catalog-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .catalog-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <nav class="container" aria-label="Navegación principal">
+        <a class="brand" href="dashboard.html">
+          <span class="brand-mark">K</span>
+          <span>MundoKids</span>
+        </a>
+
+        <ul class="nav-links" aria-label="Secciones">
+          <li><a href="historia.html">Nuestra historia</a></li>
+          <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+          <li><a href="personalizar.html">Personaliza tu calzado</a></li>
+          <li><a href="dashboard.html#pedidos">Pedidos</a></li>
+        </ul>
+
+        <div class="nav-actions" aria-label="Acciones">
+          <button type="button" class="icon-btn" id="cart-btn" aria-label="Carrito">
+            <span class="badge" id="cart-count">0</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M6 6h15l-1.5 9h-12z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 6 5 3H2"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+          <div class="user-menu-wrap">
+            <button type="button" class="user-chip" id="user-chip" aria-label="Usuario">
+              <span class="avatar" id="avatar">U</span>
+              <span class="user-name" id="user-name">Usuario</span>
+            </button>
+            <div class="user-menu" id="user-menu" hidden>
+              <button type="button" class="menu-item" id="leave-review">Dejar reseña</button>
+              <button type="button" class="menu-item danger" id="logout">Salir</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <div class="catalog-head">
+          <h2>Catálogo para comprar</h2>
+          <p class="muted">
+            Este es el catálogo del login: mismos productos, pero aquí sí puedes elegir cantidad y
+            agregar al carrito.
+          </p>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="catalog-sidebar card" aria-label="Filtros">
+            <div class="filter-group">
+              <div class="filter-title">Tipo de calzado</div>
+              <div class="checklist-mini">
+                <label class="checkline"
+                  ><input type="checkbox" data-filter-type="deportivo" /> Deportivo</label
+                >
+                <label class="checkline"
+                  ><input type="checkbox" data-filter-type="casual" /> Casual</label
+                >
+                <label class="checkline"
+                  ><input type="checkbox" data-filter-type="ortopedico" /> Ortopédico</label
+                >
+                <label class="checkline"
+                  ><input type="checkbox" data-filter-type="botas" /> Botas</label
+                >
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-title">Necesidad</div>
+              <div class="checklist-mini">
+                <label class="checkline"
+                  ><input type="checkbox" data-filter-need="pie-plano" /> Pie plano</label
+                >
+                <label class="checkline"
+                  ><input type="checkbox" data-filter-need="soporte-especial" /> Soporte
+                  especial</label
+                >
+                <label class="checkline"
+                  ><input type="checkbox" data-filter-need="uso-diario" /> Uso diario</label
+                >
+                <label class="checkline"
+                  ><input type="checkbox" data-filter-need="primeros-pasos" /> Primeros pasos</label
+                >
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-title">Colores</div>
+              <div class="dots" aria-label="Colores">
+                <button
+                  type="button"
+                  class="dot"
+                  data-filter-color="beig"
+                  aria-label="Beig"
+                  style="background: #d9c6b0"
+                ></button>
+                <button
+                  type="button"
+                  class="dot"
+                  data-filter-color="azul"
+                  aria-label="Azul"
+                  style="background: #7fb0c8"
+                ></button>
+                <button
+                  type="button"
+                  class="dot"
+                  data-filter-color="rosado"
+                  aria-label="Rosado"
+                  style="background: #f6a5c7"
+                ></button>
+                <button
+                  type="button"
+                  class="dot"
+                  data-filter-color="morado"
+                  aria-label="Morado"
+                  style="background: #a78bfa"
+                ></button>
+                <button
+                  type="button"
+                  class="dot"
+                  data-filter-color="blanco"
+                  aria-label="Blanco"
+                  style="background: #ffffff"
+                ></button>
+                <button
+                  type="button"
+                  class="dot"
+                  data-filter-color="negro"
+                  aria-label="Negro"
+                  style="background: #111827"
+                ></button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-title">Tallas (EU)</div>
+              <div class="sizes" aria-label="Tallas">
+                <button type="button" class="size" data-filter-size="22">22</button>
+                <button type="button" class="size" data-filter-size="23">23</button>
+                <button type="button" class="size" data-filter-size="24">24</button>
+                <button type="button" class="size" data-filter-size="25">25</button>
+                <button type="button" class="size" data-filter-size="26">26</button>
+                <button type="button" class="size" data-filter-size="27">27</button>
+                <button type="button" class="size" data-filter-size="28">28</button>
+                <button type="button" class="size" data-filter-size="29">29</button>
+              </div>
+            </div>
+          </aside>
+
+          <div class="catalog-main">
+            <div class="catalog-topbar">
+              <div class="chips" id="chips-wrap" aria-label="Filtros activos" hidden>
+                <span>Filtros activos:</span>
+                <span id="active-chips"></span>
+              </div>
+              <div class="sort" aria-label="Ordenar">
+                <span>Ordenar por:</span>
+                <select id="sort">
+                  <option value="recomendados" selected>Recomendados</option>
+                  <option value="precio-asc">Precio (menor)</option>
+                  <option value="precio-desc">Precio (mayor)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="catalog-grid" class="catalog-grid" aria-label="Productos"></div>
+            <p id="results-note" class="results-note" aria-live="polite"></p>
+
+            <div class="pager" aria-label="Paginación">
+              <button type="button" class="page-btn" data-page-nav="prev" aria-label="Anterior">
+                ‹
+              </button>
+              <button type="button" class="page-btn is-active" data-page="1">1</button>
+              <button type="button" class="page-btn" data-page="2">2</button>
+              <button type="button" class="page-btn" data-page="3">3</button>
+              <button type="button" class="page-btn" data-page-nav="next" aria-label="Siguiente">
+                ›
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="img-lightbox" class="lightbox" hidden>
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Vista del producto">
+        <button type="button" class="lightbox-close" data-lightbox-close aria-label="Cerrar">
+          ×
+        </button>
+        <img id="lightbox-image" alt="" />
+        <div class="lightbox-caption">
+          <strong id="lightbox-title"></strong>
+          <span id="lightbox-subtitle"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="cart-drawer" class="cart" hidden>
+      <div class="cart-backdrop" data-cart-close></div>
+      <div class="cart-panel" role="dialog" aria-modal="true" aria-label="Carrito">
+        <div class="cart-head">
+          <strong>Carrito</strong>
+          <button type="button" class="cart-close" data-cart-close aria-label="Cerrar">×</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-foot">
+          <div class="cart-total">
+            <span>Total</span>
+            <span id="cart-total">$0 COP</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm btn-wide" id="cart-clear">
+            Vaciar carrito
+          </button>
+          <button type="button" class="btn btn-primary btn-sm btn-wide" id="cart-checkout">
+            Continuar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="checkout-modal" class="checkout" hidden>
+      <div class="checkout-backdrop" data-checkout-close></div>
+      <div class="checkout-panel" role="dialog" aria-modal="true" aria-label="Pasarela de pago">
+        <div class="checkout-main">
+          <div class="checkout-head">
+            <strong>Pasarela de pago</strong>
+            <button type="button" class="checkout-close" data-checkout-close aria-label="Cerrar">×</button>
+          </div>
+
+          <form id="checkout-form" class="form-grid" autocomplete="on">
+            <div class="row-2">
+              <div class="field">
+                <label for="pay-region">Tipo</label>
+                <select id="pay-region" name="pay-region">
+                  <option value="co" selected>Colombia</option>
+                  <option value="int">Internacional</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pay-method">Método</label>
+                <select id="pay-method" name="pay-method"></select>
+              </div>
+            </div>
+
+            <div id="pay-co" class="form-grid">
+              <div class="field">
+                <label for="pay-bank">Banco</label>
+                <select id="pay-bank" name="pay-bank">
+                  <option value="bancolombia">Bancolombia</option>
+                  <option value="davivienda">Davivienda</option>
+                  <option value="bbva">BBVA</option>
+                  <option value="bogota">Banco de Bogotá</option>
+                  <option value="occidente">Banco de Occidente</option>
+                  <option value="popular">Banco Popular</option>
+                </select>
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label for="pay-doc-type">Documento</label>
+                  <select id="pay-doc-type" name="pay-doc-type">
+                    <option value="cc" selected>Cédula</option>
+                    <option value="ce">Cédula extranjería</option>
+                    <option value="nit">NIT</option>
+                    <option value="pp">Pasaporte</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pay-doc">Número</label>
+                  <input id="pay-doc" name="pay-doc" inputmode="numeric" />
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label for="pay-email">Correo</label>
+                  <input id="pay-email" name="pay-email" type="email" />
+                </div>
+                <div class="field">
+                  <label for="pay-phone">Celular</label>
+                  <input id="pay-phone" name="pay-phone" inputmode="tel" />
+                </div>
+              </div>
+            </div>
+
+            <div id="pay-int" class="form-grid" hidden>
+              <div class="field">
+                <label for="pay-name">Nombre en la tarjeta</label>
+                <input id="pay-name" name="pay-name" />
+              </div>
+
+              <div class="field">
+                <label for="pay-card">Número de tarjeta</label>
+                <input id="pay-card" name="pay-card" inputmode="numeric" />
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label for="pay-exp">Vence</label>
+                  <input id="pay-exp" name="pay-exp" inputmode="numeric" />
+                </div>
+                <div class="field">
+                  <label for="pay-cvv">CVV</label>
+                  <input id="pay-cvv" name="pay-cvv" inputmode="numeric" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="pay-country">País</label>
+                <select id="pay-country" name="pay-country">
+                  <option value="CO">Colombia</option>
+                  <option value="US">Estados Unidos</option>
+                  <option value="MX">México</option>
+                  <option value="ES">España</option>
+                  <option value="AR">Argentina</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="checkout-actions">
+              <p class="checkout-note" id="checkout-note"></p>
+              <button type="submit" class="btn btn-primary btn-wide" id="checkout-pay">
+                Generar compra
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="checkout-side" aria-label="Resumen">
+          <div class="section-title">Resumen</div>
+          <div class="summary">
+            <div class="summary-row">
+              <span>Artículos</span>
+              <span id="checkout-items-count">0</span>
+            </div>
+            <div class="summary-row">
+              <span>Total</span>
+              <span id="checkout-total">$0 COP</span>
+            </div>
+          </div>
+          <p class="checkout-note">
+            Esto es una simulación de pago (banco/tarjeta) para el flujo de compra.
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <div id="review-modal" class="review-modal" hidden>
+      <div class="review-backdrop" data-review-close></div>
+      <div class="review-panel" role="dialog" aria-modal="true" aria-label="Dejar reseña">
+        <div class="review-head">
+          <strong>Dejar reseña</strong>
+          <button type="button" class="review-close" data-review-close aria-label="Cerrar">×</button>
+        </div>
+        <div class="review-body">
+          <div class="review-field">
+            <label for="review-rating">Calificación</label>
+            <select id="review-rating">
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★ (4)</option>
+              <option value="3">★★★ (3)</option>
+              <option value="2">★★ (2)</option>
+              <option value="1">★ (1)</option>
+            </select>
+          </div>
+          <div class="review-field">
+            <label for="review-text">Reseña</label>
+            <textarea id="review-text"></textarea>
+          </div>
+        </div>
+        <div class="review-note" id="review-note" hidden></div>
+        <div class="review-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-review-close>Cancelar</button>
+          <button type="button" class="btn btn-primary btn-sm" id="review-submit">Publicar</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+      const supabaseUrl = "https://qnuwgqsfqcwbnlitrers.supabase.co";
+      const supabaseAnonKey =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudXdncXNmcWN3Ym5saXRyZXJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3MTIxNzksImV4cCI6MjA5MzI4ODE3OX0.gBrp520-sYH-Ho03f5S1G4SCsSksBBvu9rubjQZSlq0";
+      const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+      const { data: authData } = await supabase.auth.getUser();
+      if (!authData.user) {
+        const redirect = window.location.pathname.split("/").pop() || "catalogo.html";
+        window.location.href = `login.html?redirect=${encodeURIComponent(redirect)}`;
+      }
+
+      const userName = document.getElementById("user-name");
+      const avatar = document.getElementById("avatar");
+      const logout = document.getElementById("logout");
+      const leaveReview = document.getElementById("leave-review");
+      const reviewModal = document.getElementById("review-modal");
+      const reviewRating = document.getElementById("review-rating");
+      const reviewText = document.getElementById("review-text");
+      const reviewSubmit = document.getElementById("review-submit");
+      const reviewNote = document.getElementById("review-note");
+      const userChip = document.getElementById("user-chip");
+      const userMenu = document.getElementById("user-menu");
+
+      const fallbackName = (email) => {
+        if (!email) return "Usuario";
+        const left = email.split("@")[0];
+        return left ? left.charAt(0).toUpperCase() + left.slice(1) : "Usuario";
+      };
+
+      let currentName = "Usuario";
+      const setName = (name) => {
+        const n = name || "Usuario";
+        currentName = n;
+        if (userName) userName.textContent = n;
+        if (avatar) avatar.textContent = n.trim().charAt(0).toUpperCase() || "U";
+      };
+
+      const user = authData.user;
+      if (user) {
+        const base = fallbackName(user.email);
+        let finalName = base;
+        const metaName = user.user_metadata?.usuario;
+        if (typeof metaName === "string" && metaName.trim()) finalName = metaName.trim();
+
+        try {
+          const { data, error } = await supabase
+            .from("usuarios")
+            .select("usuario")
+            .eq("id", user.id)
+            .maybeSingle();
+          if (!error && data?.usuario) finalName = data.usuario;
+        } catch {
+        }
+        setName(finalName);
+      }
+
+      logout?.addEventListener("click", async () => {
+        await supabase.auth.signOut();
+        window.location.href = "index.html";
+      });
+
+      const closeUserMenu = () => {
+        if (userMenu) userMenu.hidden = true;
+      };
+
+      userChip?.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (!userMenu) return;
+        userMenu.hidden = !userMenu.hidden;
+      });
+
+      document.addEventListener("click", (e) => {
+        const t = e.target;
+        if (!(t instanceof Node)) return;
+        if (!userMenu || !userChip) return;
+        const wrap = userMenu.closest(".user-menu-wrap");
+        if (wrap && wrap.contains(t)) return;
+        closeUserMenu();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeUserMenu();
+      });
+
+      const openReviewModal = () => {
+        if (!reviewModal) return;
+        reviewModal.hidden = false;
+        if (reviewNote) {
+          reviewNote.hidden = true;
+          reviewNote.className = "review-note";
+          reviewNote.textContent = "";
+        }
+        if (reviewText) reviewText.focus();
+      };
+
+      const closeReviewModal = () => {
+        if (!reviewModal) return;
+        reviewModal.hidden = true;
+      };
+
+      leaveReview?.addEventListener("click", () => {
+        closeUserMenu();
+        openReviewModal();
+      });
+
+      reviewModal?.querySelectorAll("[data-review-close]").forEach((el) => {
+        el.addEventListener("click", closeReviewModal);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (reviewModal && !reviewModal.hidden && e.key === "Escape") closeReviewModal();
+      });
+
+      reviewSubmit?.addEventListener("click", async () => {
+        const user = authData.user;
+        if (!user) return;
+        const rating = Math.max(1, Math.min(5, Number(reviewRating?.value || 5)));
+        const comentario = (reviewText?.value || "").trim();
+        if (!comentario) {
+          if (reviewNote) {
+            reviewNote.hidden = false;
+            reviewNote.className = "review-note is-error";
+            reviewNote.textContent = "Escribe una reseña.";
+          }
+          return;
+        }
+
+        if (reviewSubmit) reviewSubmit.disabled = true;
+        try {
+          const { error } = await supabase.from("resenas").insert([
+            {
+              user_id: user.id,
+              autor_nombre: currentName,
+              rating,
+              comentario,
+            },
+          ]);
+
+          if (error) {
+            if (reviewNote) {
+              reviewNote.hidden = false;
+              reviewNote.className = "review-note is-error";
+              reviewNote.textContent = error.message;
+            }
+            return;
+          }
+
+          if (reviewNote) {
+            reviewNote.hidden = false;
+            reviewNote.className = "review-note is-success";
+            reviewNote.textContent = "Reseña publicada.";
+          }
+          if (reviewText) reviewText.value = "";
+          setTimeout(closeReviewModal, 650);
+        } finally {
+          if (reviewSubmit) reviewSubmit.disabled = false;
+        }
+      });
+
+      (async () => {
+        const catalogGrid = document.getElementById("catalog-grid");
+        const resultsNote = document.getElementById("results-note");
+        const activeChips = document.getElementById("active-chips");
+        const sortSelect = document.getElementById("sort");
+        const cartBtn = document.getElementById("cart-btn");
+        const cartCount = document.getElementById("cart-count");
+        const cartDrawer = document.getElementById("cart-drawer");
+        const cartItemsEl = document.getElementById("cart-items");
+        const cartTotalEl = document.getElementById("cart-total");
+        const cartClearBtn = document.getElementById("cart-clear");
+        const cartCheckoutBtn = document.getElementById("cart-checkout");
+        const checkoutModal = document.getElementById("checkout-modal");
+        const checkoutForm = document.getElementById("checkout-form");
+        const checkoutNote = document.getElementById("checkout-note");
+        const checkoutPayBtn = document.getElementById("checkout-pay");
+        const checkoutItemsCount = document.getElementById("checkout-items-count");
+        const checkoutTotal = document.getElementById("checkout-total");
+        const payRegion = document.getElementById("pay-region");
+        const payMethod = document.getElementById("pay-method");
+        const payCo = document.getElementById("pay-co");
+        const payInt = document.getElementById("pay-int");
+        const payBank = document.getElementById("pay-bank");
+
+        const typeInputs = Array.from(document.querySelectorAll("[data-filter-type]"));
+        const needInputs = Array.from(document.querySelectorAll("[data-filter-need]"));
+        const colorButtons = Array.from(document.querySelectorAll("[data-filter-color]"));
+        const sizeButtons = Array.from(document.querySelectorAll("[data-filter-size]"));
+
+        const pageButtons = Array.from(document.querySelectorAll("[data-page]"));
+        const pagerPrev = document.querySelector("[data-page-nav='prev']");
+        const pagerNext = document.querySelector("[data-page-nav='next']");
+
+        if (
+          !catalogGrid ||
+          !resultsNote ||
+          !activeChips ||
+          !sortSelect ||
+          pageButtons.length === 0 ||
+          !pagerPrev ||
+          !pagerNext ||
+          !(cartBtn instanceof HTMLButtonElement) ||
+          !(cartCount instanceof HTMLElement) ||
+          !(cartDrawer instanceof HTMLElement) ||
+          !(cartItemsEl instanceof HTMLElement) ||
+          !(cartTotalEl instanceof HTMLElement) ||
+          !(cartClearBtn instanceof HTMLButtonElement) ||
+          !(cartCheckoutBtn instanceof HTMLButtonElement) ||
+          !(checkoutModal instanceof HTMLElement) ||
+          !(checkoutForm instanceof HTMLFormElement) ||
+          !(checkoutNote instanceof HTMLElement) ||
+          !(checkoutPayBtn instanceof HTMLButtonElement) ||
+          !(checkoutItemsCount instanceof HTMLElement) ||
+          !(checkoutTotal instanceof HTMLElement) ||
+          !(payRegion instanceof HTMLSelectElement) ||
+          !(payMethod instanceof HTMLSelectElement) ||
+          !(payCo instanceof HTMLElement) ||
+          !(payInt instanceof HTMLElement) ||
+          !(payBank instanceof HTMLSelectElement)
+        )
+          return;
+
+        let products = [
+          {
+            title: "Modelo Comfort Plus",
+            price: 120000,
+            image: "imagenes/modelocomfortplus.jpg",
+            badges: ["PERSONALIZABLE", "ORTOPÉDICO"],
+            type: "ortopedico",
+            needs: ["pie-plano"],
+            colors: ["beig"],
+            sizes: [22, 23, 24, 25, 26, 27, 28, 29],
+          },
+          {
+            title: "Deportivo ActiveStep",
+            price: 135000,
+            image: "imagenes/DeportivoActiveStep.jpg",
+            badges: ["NUEVO", "PIE PLANO"],
+            type: "deportivo",
+            needs: ["pie-plano", "uso-diario"],
+            colors: ["azul"],
+            sizes: [23, 24, 25, 26, 27, 28],
+          },
+          {
+            title: "Botín Clásico Heritage",
+            price: 150000,
+            image: "imagenes/BotínClásicoHeritage.jpg",
+            badges: ["PERSONALIZABLE"],
+            type: "botas",
+            needs: ["uso-diario"],
+            colors: ["blanco"],
+            sizes: [24, 25, 26, 27, 28, 29],
+          },
+          {
+            title: "Modelo Flex First",
+            price: 98000,
+            image: "imagenes/ModeloFlexFirst.jpg",
+            badges: ["ORTOPÉDICO"],
+            type: "ortopedico",
+            needs: ["primeros-pasos"],
+            colors: ["azul", "blanco"],
+            sizes: [22, 23, 24, 25],
+          },
+          {
+            title: "Sandalia Breeze",
+            price: 110000,
+            image: "imagenes/SandaliaBreeze.jpg",
+            badges: ["PERSONALIZABLE"],
+            type: "casual",
+            needs: ["uso-diario"],
+            colors: ["beig", "rosado"],
+            sizes: [23, 24, 25, 26, 27],
+          },
+          {
+            title: "Urbano Daily Walk",
+            price: 125000,
+            image: "imagenes/UrbanoDailyWalk.jpg",
+            badges: ["PIE PLANO"],
+            type: "casual",
+            needs: ["pie-plano"],
+            colors: ["beig", "negro"],
+            sizes: [24, 25, 26, 27, 28],
+          },
+          {
+            title: "Sandalia Explorer",
+            price: 105000,
+            image: "imagenes/SandaliaExplorer.jpg",
+            badges: ["ORTOPÉDICO", "VERANO"],
+            type: "casual",
+            needs: ["primeros-pasos"],
+            colors: ["rosado"],
+            sizes: [22, 23, 24, 25],
+          },
+          {
+            title: "Escolar SmartStep",
+            price: 140000,
+            image: "imagenes/EscolarSmartStep.jpg",
+            badges: ["USO DIARIO", "PIE PLANO"],
+            type: "ortopedico",
+            needs: ["pie-plano", "uso-diario"],
+            colors: ["negro"],
+            sizes: [24, 25, 26, 27, 28],
+          },
+          {
+            title: "Bota Winter Guard",
+            price: 160000,
+            image: "imagenes/BotaWinterGuard.jpg",
+            badges: ["NUEVO", "PERSONALIZABLE"],
+            type: "botas",
+            needs: ["soporte-especial"],
+            colors: ["morado"],
+            sizes: [25, 26, 27, 28, 29],
+          },
+          {
+            title: "Slip-On Easy",
+            price: 115000,
+            image: "imagenes/Slip-OnEasy.jpg",
+            badges: ["CASUAL"],
+            type: "casual",
+            needs: ["uso-diario"],
+            colors: ["blanco"],
+            sizes: [23, 24, 25, 26, 27],
+          },
+          {
+            title: "Mocasín Elegance",
+            price: 130000,
+            image: "imagenes/MocasínElegance.jpg",
+            badges: ["FORMAL", "ORTOPÉDICO"],
+            type: "ortopedico",
+            needs: ["soporte-especial"],
+            colors: ["beig"],
+            sizes: [24, 25, 26, 27, 28],
+          },
+          {
+            title: "High-Top Canvas",
+            price: 126000,
+            image: "imagenes/High-TopCanvas.jpg",
+            badges: ["USO DIARIO"],
+            type: "deportivo",
+            needs: ["uso-diario"],
+            colors: ["azul"],
+            sizes: [24, 25, 26, 27, 28],
+          },
+          {
+            title: "Runner Light",
+            price: 128000,
+            image: "imagenes/modeloActive.jpg",
+            badges: ["PERSONALIZABLE"],
+            type: "deportivo",
+            needs: ["uso-diario"],
+            colors: ["azul", "negro"],
+            sizes: [24, 25, 26, 27, 28],
+          },
+          {
+            title: "Classic Street",
+            price: 118000,
+            image: "imagenes/modeloclasic.jpg",
+            badges: ["CASUAL"],
+            type: "casual",
+            needs: ["uso-diario"],
+            colors: ["beig", "blanco"],
+            sizes: [23, 24, 25, 26, 27, 28],
+          },
+          {
+            title: "Urban Minimal",
+            price: 132000,
+            image: "imagenes/modeloUrbana.jpg",
+            badges: ["PIE PLANO"],
+            type: "ortopedico",
+            needs: ["pie-plano"],
+            colors: ["negro"],
+            sizes: [24, 25, 26, 27, 28, 29],
+          },
+          {
+            title: "Deportivo Aero",
+            price: 138000,
+            image: "imagenes/DeportivoAero.jpg",
+            badges: ["NUEVO", "USO DIARIO"],
+            type: "deportivo",
+            needs: ["uso-diario"],
+            colors: ["azul"],
+            sizes: [24, 25, 26, 27, 28, 29],
+          },
+          {
+            title: "Mary Jane Classic",
+            price: 119000,
+            image: "imagenes/MaryJaneClassic.jpg",
+            badges: ["PERSONALIZABLE", "CASUAL"],
+            type: "casual",
+            needs: ["primeros-pasos", "uso-diario"],
+            colors: ["rosado", "blanco"],
+            sizes: [22, 23, 24, 25, 26, 27],
+          },
+          {
+            title: "Sandalia Ortho-Chic",
+            price: 124000,
+            image: "imagenes/SandaliaOrtho-Chic.jpg",
+            badges: ["ORTOPÉDICO", "VERANO"],
+            type: "casual",
+            needs: ["soporte-especial"],
+            colors: ["beig"],
+            sizes: [23, 24, 25, 26, 27, 28],
+          },
+        ];
+
+        const slugify = (value) =>
+          String(value || "")
+            .trim()
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/(^-|-$)/g, "");
+
+        const loadDbProducts = async () => {
+          try {
+            const { data, error } = await supabase
+              .from("productos_catalogo")
+              .select("id,titulo,precio_cop,tipo,tags,imagen_url,needs,colors,sizes")
+              .order("created_at", { ascending: false });
+
+            if (error) return [];
+            const rows = Array.isArray(data) ? data : [];
+
+            return rows.map((r) => ({
+              id: String(r.id),
+              title: String(r.titulo || "Producto"),
+              price: Number(r.precio_cop) || 0,
+              image: String(r.imagen_url || ""),
+              badges: (Array.isArray(r.tags) ? r.tags : [])
+                .map((t) => String(t || "").trim())
+                .filter(Boolean)
+                .map((t) => t.toUpperCase()),
+              type: String(r.tipo || "casual"),
+              needs: Array.isArray(r.needs) && r.needs.length ? r.needs : ["uso-diario"],
+              colors: Array.isArray(r.colors) && r.colors.length ? r.colors : ["beig"],
+              sizes: Array.isArray(r.sizes) && r.sizes.length ? r.sizes : [22, 23, 24, 25, 26, 27, 28, 29],
+            }));
+          } catch {
+            return [];
+          }
+        };
+
+        const dbProducts = await loadDbProducts();
+        if (dbProducts.length) products = [...dbProducts, ...products];
+
+        products.forEach((p) => {
+          p.id = p.id || slugify(p.title);
+        });
+
+        const chipsWrap = document.getElementById("chips-wrap");
+
+        const state = {
+          types: new Set(typeInputs.filter((i) => i.checked).map((i) => i.getAttribute("data-filter-type"))),
+          needs: new Set(needInputs.filter((i) => i.checked).map((i) => i.getAttribute("data-filter-need"))),
+          colors: new Set(),
+          sizes: new Set(),
+          sort: sortSelect.value,
+        };
+
+        const labelByType = {
+          deportivo: "Deportivo",
+          casual: "Casual",
+          ortopedico: "Ortopédico",
+          botas: "Botas",
+        };
+
+        const labelByNeed = {
+          "pie-plano": "Pie plano",
+          "soporte-especial": "Soporte especial",
+          "uso-diario": "Uso diario",
+          "primeros-pasos": "Primeros pasos",
+        };
+
+        const labelByColor = {
+          beig: "Beig",
+          azul: "Azul",
+          rosado: "Rosado",
+          morado: "Morado",
+          blanco: "Blanco",
+          negro: "Negro",
+        };
+
+        const formatCOP = (value) => {
+          const txt = Math.round(value).toString();
+          const withDots = txt.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+          return `$${withDots} COP`;
+        };
+
+        const toBadgeClass = (label) => {
+          if (label === "PIE PLANO" || label === "PERSONALIZABLE") return "badge alt";
+          if (label === "NUEVO" || label === "VERANO") return "badge light";
+          return "badge";
+        };
+
+        const getSelectedSize = () => {
+          const first = Array.from(state.sizes)[0];
+          return Number.isFinite(first) ? first : null;
+        };
+
+        const getFiltered = () => {
+          let list = products.slice();
+
+          if (state.types.size > 0) {
+            list = list.filter((p) => state.types.has(p.type));
+          }
+
+          if (state.needs.size > 0) {
+            list = list.filter((p) => p.needs.some((n) => state.needs.has(n)));
+          }
+
+          if (state.colors.size > 0) {
+            list = list.filter((p) => p.colors.some((c) => state.colors.has(c)));
+          }
+
+          if (state.sizes.size > 0) {
+            list = list.filter((p) => p.sizes.some((s) => state.sizes.has(s)));
+          }
+
+          if (state.sort === "precio-asc") {
+            list.sort((a, b) => a.price - b.price);
+          } else if (state.sort === "precio-desc") {
+            list.sort((a, b) => b.price - a.price);
+          }
+
+          return list;
+        };
+
+        const renderChips = () => {
+          const chips = [];
+          state.types.forEach((t) => chips.push({ group: "type", value: t, label: labelByType[t] || t }));
+          state.needs.forEach((n) => chips.push({ group: "need", value: n, label: labelByNeed[n] || n }));
+          state.colors.forEach((c) =>
+            chips.push({ group: "color", value: c, label: labelByColor[c] || c })
+          );
+          state.sizes.forEach((s) => chips.push({ group: "size", value: String(s), label: `EU ${s}` }));
+
+          activeChips.innerHTML = chips
+            .map(
+              (c) =>
+                `<button type="button" class="chip" data-chip-group="${c.group}" data-chip-value="${c.value}">${c.label} ×</button>`
+            )
+            .join("");
+
+          if (chipsWrap) chipsWrap.hidden = chips.length === 0;
+
+          activeChips.querySelectorAll("[data-chip-group]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const group = btn.getAttribute("data-chip-group");
+              const value = btn.getAttribute("data-chip-value");
+              if (!group || !value) return;
+              if (group === "type") {
+                state.types.delete(value);
+                typeInputs.forEach((i) => {
+                  if (i.getAttribute("data-filter-type") === value) i.checked = false;
+                });
+              } else if (group === "need") {
+                state.needs.delete(value);
+                needInputs.forEach((i) => {
+                  if (i.getAttribute("data-filter-need") === value) i.checked = false;
+                });
+              } else if (group === "color") {
+                state.colors.delete(value);
+                colorButtons.forEach((b) => {
+                  if (b.getAttribute("data-filter-color") === value) b.classList.remove("is-active");
+                });
+              } else if (group === "size") {
+                state.sizes.delete(Number(value));
+                sizeButtons.forEach((b) => {
+                  if (b.getAttribute("data-filter-size") === value) b.classList.remove("is-active");
+                });
+              }
+              currentPage = 1;
+              render();
+            });
+          });
+        };
+
+        const BASE_CART_KEY = "mundokids_cart_shop_v1";
+        const CART_KEY = user?.id ? `${BASE_CART_KEY}:${user.id}` : BASE_CART_KEY;
+
+        const loadCart = () => {
+          try {
+            const raw = localStorage.getItem(CART_KEY);
+            if (!raw) return {};
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object") return {};
+            return parsed;
+          } catch {
+            return {};
+          }
+        };
+
+        const saveCart = (cart) => {
+          localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        };
+
+        let cart = loadCart();
+
+        const getCartCount = () =>
+          Object.values(cart).reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+
+        const getCartTotal = () =>
+          Object.values(cart).reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0), 0);
+
+        const updateCartBadge = () => {
+          cartCount.textContent = String(getCartCount());
+        };
+
+        const openCart = () => {
+          cartDrawer.hidden = false;
+          document.body.style.overflow = "hidden";
+        };
+
+        const closeCart = () => {
+          cartDrawer.hidden = true;
+          document.body.style.overflow = "";
+        };
+
+        const renderCart = () => {
+          const entries = Object.values(cart);
+          if (entries.length === 0) {
+            cartItemsEl.innerHTML = `<p class="cart-empty">Tu carrito está vacío.</p>`;
+          } else {
+            cartItemsEl.innerHTML = entries
+              .map((item) => {
+                const qtyOptions = Array.from({ length: 10 }, (_, i) => i + 1)
+                  .map((n) => `<option value="${n}" ${n === item.qty ? "selected" : ""}>${n}</option>`)
+                  .join("");
+
+                return `
+                  <div class="cart-item" data-cart-key="${item.key}">
+                    <img src="${item.image}" alt="${item.title}" />
+                    <div class="cart-item-main">
+                      <strong>${item.title}</strong>
+                      <div class="meta">Talla EU ${item.size}</div>
+                      <div class="cart-item-row">
+                        <select class="qty-select" data-cart-qty aria-label="Cantidad">
+                          ${qtyOptions}
+                        </select>
+                        <button type="button" class="remove" data-remove aria-label="Eliminar">Eliminar</button>
+                      </div>
+                      <div class="meta">${formatCOP(item.price)}</div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+          }
+
+          cartTotalEl.textContent = formatCOP(getCartTotal());
+          updateCartBadge();
+        };
+
+        const addToCart = (product, qty) => {
+          const size = getSelectedSize() || (Array.isArray(product.sizes) ? product.sizes[0] : null);
+          if (!size) return;
+          const key = `${product.id}:${size}`;
+          const current = cart[key];
+          cart[key] = {
+            key,
+            id: product.id,
+            title: product.title,
+            image: product.image,
+            price: product.price,
+            size,
+            qty: (current?.qty || 0) + qty,
+          };
+          saveCart(cart);
+          renderCart();
+          openCart();
+        };
+
+        const renderCatalog = (page, items, totalPages) => {
+          const perPage = 6;
+          const start = (page - 1) * perPage;
+          const slice = items.slice(start, start + perPage);
+
+          catalogGrid.innerHTML = items
+            .slice(start, start + perPage)
+            .map((p) => {
+              const badges = (p.badges || [])
+                .slice(0, 2)
+                .map((b) => `<span class="${toBadgeClass(b)}">${b}</span>`)
+                .join("");
+
+              const qtyOptions = Array.from({ length: 10 }, (_, i) => i + 1)
+                .map((n) => `<option value="${n}">${n}</option>`)
+                .join("");
+
+              return `
+                <article class="catalog-card">
+                  <div class="catalog-media">
+                    <div class="badges">${badges}</div>
+                    <img src="${p.image}" alt="${p.title}" data-product-id="${p.id}" data-lightbox-src="${p.image}" data-lightbox-title="${p.title}" data-lightbox-subtitle="${formatCOP(p.price)}" />
+                  </div>
+                  <div class="catalog-body">
+                    <div class="catalog-title">
+                      <strong>${p.title}</strong>
+                      <span>${formatCOP(p.price)}</span>
+                    </div>
+                    <div class="catalog-actions">
+                      <div class="buy-row">
+                        <select class="qty-select" data-qty-for="${p.id}" aria-label="Cantidad">
+                          ${qtyOptions}
+                        </select>
+                        <button type="button" class="btn btn-primary btn-sm" data-action="add" data-product-id="${p.id}">
+                          Agregar
+                        </button>
+                      </div>
+                      <button type="button" class="btn btn-secondary btn-sm btn-wide" data-action="details" data-product-id="${p.id}">
+                        Ver detalles
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+
+          pageButtons.forEach((btn) => {
+            const p = Number(btn.getAttribute("data-page"));
+            btn.classList.toggle("is-active", p === page);
+            btn.disabled = p > totalPages;
+          });
+
+          pagerPrev.disabled = page <= 1;
+          pagerNext.disabled = page >= totalPages;
+
+          if (slice.length === 0) {
+            resultsNote.textContent = `0 resultados con los filtros actuales.`;
+          } else {
+            resultsNote.textContent = `${items.length} resultados • Página ${page} de ${totalPages}`;
+          }
+        };
+
+        let currentPage = 1;
+        const render = () => {
+          state.sort = sortSelect.value;
+          const items = getFiltered();
+          const perPage = 6;
+          const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+          currentPage = Math.min(totalPages, Math.max(1, currentPage));
+          renderChips();
+          renderCatalog(currentPage, items, totalPages);
+        };
+
+        render();
+        renderCart();
+
+        pageButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const next = Number(btn.getAttribute("data-page"));
+            if (!Number.isFinite(next)) return;
+            currentPage = Math.max(1, next);
+            render();
+          });
+        });
+
+        pagerPrev.addEventListener("click", () => {
+          currentPage = Math.max(1, currentPage - 1);
+          render();
+        });
+
+        pagerNext.addEventListener("click", () => {
+          currentPage = currentPage + 1;
+          render();
+        });
+
+        typeInputs.forEach((i) => {
+          i.addEventListener("change", () => {
+            const v = i.getAttribute("data-filter-type");
+            if (!v) return;
+            if (i.checked) state.types.add(v);
+            else state.types.delete(v);
+            currentPage = 1;
+            render();
+          });
+        });
+
+        needInputs.forEach((i) => {
+          i.addEventListener("change", () => {
+            const v = i.getAttribute("data-filter-need");
+            if (!v) return;
+            if (i.checked) state.needs.add(v);
+            else state.needs.delete(v);
+            currentPage = 1;
+            render();
+          });
+        });
+
+        colorButtons.forEach((b) => {
+          b.addEventListener("click", () => {
+            const v = b.getAttribute("data-filter-color");
+            if (!v) return;
+            if (state.colors.has(v)) {
+              state.colors.delete(v);
+              b.classList.remove("is-active");
+            } else {
+              state.colors.add(v);
+              b.classList.add("is-active");
+            }
+            currentPage = 1;
+            render();
+          });
+        });
+
+        sizeButtons.forEach((b) => {
+          b.addEventListener("click", () => {
+            const v = b.getAttribute("data-filter-size");
+            if (!v) return;
+            const n = Number(v);
+            if (!Number.isFinite(n)) return;
+            const wasActive = b.classList.contains("is-active");
+            sizeButtons.forEach((x) => x.classList.remove("is-active"));
+            state.sizes.clear();
+            if (!wasActive) {
+              state.sizes.add(n);
+              b.classList.add("is-active");
+            }
+            currentPage = 1;
+            render();
+          });
+        });
+
+        sortSelect.addEventListener("change", () => {
+          currentPage = 1;
+          render();
+        });
+
+        const lightbox = document.getElementById("img-lightbox");
+        const lightboxImage = document.getElementById("lightbox-image");
+        const lightboxTitle = document.getElementById("lightbox-title");
+        const lightboxSubtitle = document.getElementById("lightbox-subtitle");
+
+        if (lightbox && lightboxImage && lightboxTitle && lightboxSubtitle) {
+          let lastActive = null;
+
+          const closeLightbox = () => {
+            lightbox.hidden = true;
+            document.body.style.overflow = "";
+            if (lastActive instanceof HTMLElement) lastActive.focus();
+          };
+
+          const openLightbox = ({ src, title, subtitle }) => {
+            lastActive = document.activeElement;
+            lightboxImage.src = src;
+            lightboxImage.alt = title || "";
+            lightboxTitle.textContent = title || "";
+            lightboxSubtitle.textContent = subtitle || "";
+            lightbox.hidden = false;
+            document.body.style.overflow = "hidden";
+            const closeBtn = lightbox.querySelector(".lightbox-close");
+            if (closeBtn instanceof HTMLElement) closeBtn.focus();
+          };
+
+          document.addEventListener("click", (e) => {
+            const t = e.target;
+            if (!(t instanceof HTMLElement)) return;
+            const img = t.closest("img[data-lightbox-src]");
+            if (!(img instanceof HTMLImageElement)) return;
+            openLightbox({
+              src: img.getAttribute("data-lightbox-src") || img.src,
+              title: img.getAttribute("data-lightbox-title") || img.alt,
+              subtitle: img.getAttribute("data-lightbox-subtitle") || "",
+            });
+          });
+
+          lightbox.querySelectorAll("[data-lightbox-close]").forEach((el) => {
+            el.addEventListener("click", closeLightbox);
+          });
+
+          document.addEventListener("keydown", (e) => {
+            if (!lightbox.hidden && e.key === "Escape") closeLightbox();
+          });
+        }
+
+        cartBtn.addEventListener("click", () => {
+          renderCart();
+          openCart();
+        });
+
+        cartDrawer.querySelectorAll("[data-cart-close]").forEach((el) => {
+          el.addEventListener("click", closeCart);
+        });
+
+        cartClearBtn.addEventListener("click", () => {
+          cart = {};
+          saveCart(cart);
+          renderCart();
+        });
+
+        const BASE_ORDERS_KEY = "mundokids_orders_v1";
+        const ORDERS_KEY = user?.id ? `${BASE_ORDERS_KEY}:${user.id}` : BASE_ORDERS_KEY;
+        const loadOrders = () => {
+          try {
+            const raw = localStorage.getItem(ORDERS_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch {
+            return [];
+          }
+        };
+
+        const saveOrders = (orders) => {
+          localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+        };
+
+        const createOrderFromCart = async ({ region, method }) => {
+          const entries = Object.values(cart);
+          if (entries.length === 0) return { ok: false, reason: "empty" };
+
+          const createdAt = Date.now();
+          const code = `MK-${Math.floor(1000 + Math.random() * 9000)}`;
+          const total = getCartTotal();
+
+          const { data: orderRow, error: orderError } = await supabase
+            .from("compras")
+            .insert([
+              {
+                user_id: user.id,
+                codigo: code,
+                estado: "En proceso",
+                moneda: "COP",
+                total,
+                pago_region: region,
+                pago_metodo: method,
+              },
+            ])
+            .select("id,codigo,estado,created_at,total")
+            .single();
+
+          if (orderError) return { ok: false, reason: "db", error: orderError };
+
+          const itemsPayload = entries.map((it) => ({
+            compra_id: orderRow.id,
+            diseno_id: it.diseno_id || null,
+            producto_id: it.id || null,
+            titulo: it.title,
+            imagen: it.image || null,
+            talla: it.size || null,
+            precio_unitario: it.price,
+            cantidad: it.qty,
+          }));
+
+          const { error: itemsError } = await supabase.from("compra_items").insert(itemsPayload);
+          if (itemsError) return { ok: false, reason: "db", error: itemsError };
+
+          const itemsForUi = entries.map((it) => ({
+            key: it.key,
+            id: it.id,
+            title: it.title,
+            image: it.image,
+            price: it.price,
+            qty: it.qty,
+            size: it.size,
+          }));
+
+          const orders = loadOrders();
+          orders.unshift({
+            id: orderRow.id,
+            code: orderRow.codigo,
+            status: orderRow.estado,
+            createdAt,
+            total,
+            items: itemsForUi,
+          });
+          saveOrders(orders.slice(0, 20));
+
+          cart = {};
+          saveCart(cart);
+          renderCart();
+          return { ok: true, code: orderRow.codigo };
+        };
+
+        const setCheckoutNote = (msg, kind) => {
+          checkoutNote.textContent = msg || "";
+          checkoutNote.classList.toggle("is-success", kind === "success");
+          checkoutNote.classList.toggle("is-error", kind === "error");
+        };
+
+        const openCheckout = () => {
+          checkoutModal.hidden = false;
+          document.body.style.overflow = "hidden";
+        };
+
+        const closeCheckout = () => {
+          checkoutModal.hidden = true;
+          document.body.style.overflow = "";
+          checkoutPayBtn.disabled = false;
+          checkoutPayBtn.textContent = "Generar compra";
+          setCheckoutNote("", "");
+        };
+
+        const buildPayMethodOptions = (region) => {
+          payMethod.innerHTML = "";
+          const opts =
+            region === "int"
+              ? [
+                  { value: "card", label: "Tarjeta (Visa/Mastercard)" },
+                  { value: "paypal", label: "PayPal" },
+                ]
+              : [
+                  { value: "pse", label: "PSE (banco)" },
+                  { value: "nequi", label: "Nequi" },
+                  { value: "daviplata", label: "Daviplata" },
+                  { value: "transfer", label: "Transferencia" },
+                  { value: "efecty", label: "Efecty / Baloto" },
+                ];
+          opts.forEach((o) => {
+            const el = document.createElement("option");
+            el.value = o.value;
+            el.textContent = o.label;
+            payMethod.appendChild(el);
+          });
+        };
+
+        const syncCheckoutUI = () => {
+          const entries = Object.values(cart);
+          const qty = entries.reduce((acc, it) => acc + (Number(it.qty) || 0), 0);
+          checkoutItemsCount.textContent = String(qty);
+          checkoutTotal.textContent = formatCOP(getCartTotal());
+
+          const empty = entries.length === 0;
+          checkoutPayBtn.disabled = empty;
+          if (empty) setCheckoutNote("Tu carrito está vacío. Agrega productos para poder pagar.", "error");
+          else setCheckoutNote("", "");
+
+          const region = payRegion.value === "int" ? "int" : "co";
+          if (!payMethod.options.length) buildPayMethodOptions(region);
+          payCo.hidden = region !== "co";
+          payInt.hidden = region !== "int";
+
+          const method = payMethod.value;
+          payBank.disabled = region !== "co" || method !== "pse";
+        };
+
+        payRegion.addEventListener("change", () => {
+          buildPayMethodOptions(payRegion.value);
+          syncCheckoutUI();
+        });
+
+        payMethod.addEventListener("change", syncCheckoutUI);
+
+        cartCheckoutBtn.addEventListener("click", () => {
+          buildPayMethodOptions(payRegion.value);
+          syncCheckoutUI();
+          openCheckout();
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("checkout") === "1") {
+          renderCart();
+          openCart();
+          buildPayMethodOptions(payRegion.value);
+          syncCheckoutUI();
+          openCheckout();
+        }
+
+        checkoutModal.querySelectorAll("[data-checkout-close]").forEach((el) => {
+          el.addEventListener("click", closeCheckout);
+        });
+
+        checkoutForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const entries = Object.values(cart);
+          if (entries.length === 0) {
+            syncCheckoutUI();
+            return;
+          }
+
+          checkoutPayBtn.disabled = true;
+          checkoutPayBtn.textContent = "Procesando…";
+          setCheckoutNote("Conectando con la pasarela…");
+
+          window.setTimeout(async () => {
+            const result = await createOrderFromCart({
+              region: payRegion.value === "int" ? "int" : "co",
+              method: payMethod.value,
+            });
+            if (!result.ok) {
+              checkoutPayBtn.disabled = false;
+              checkoutPayBtn.textContent = "Generar compra";
+              if (result.reason === "empty") {
+                setCheckoutNote("Tu carrito está vacío.", "error");
+              } else {
+                const msg =
+                  result.error?.message ||
+                  "No se pudo guardar la compra en la base de datos. Revisa permisos (RLS).";
+                setCheckoutNote(msg, "error");
+              }
+              return;
+            }
+            setCheckoutNote("Compra generada con éxito", "success");
+            checkoutPayBtn.textContent = "Compra generada con éxito";
+            window.setTimeout(() => {
+              closeCheckout();
+              closeCart();
+              window.location.href = "dashboard.html#pedidos";
+            }, 1400);
+          }, 900);
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && cartDrawer && !cartDrawer.hidden) closeCart();
+          if (e.key === "Escape" && checkoutModal && !checkoutModal.hidden) closeCheckout();
+        });
+
+        document.addEventListener("click", (e) => {
+          const t = e.target;
+          if (!(t instanceof HTMLElement)) return;
+          const actionEl = t.closest("[data-action]");
+          if (!(actionEl instanceof HTMLElement)) return;
+          const action = actionEl.getAttribute("data-action");
+          const productId = actionEl.getAttribute("data-product-id");
+          if (!action || !productId) return;
+          const product = products.find((p) => p.id === productId);
+          if (!product) return;
+
+          if (action === "add") {
+            const qtySelect = document.querySelector(`select[data-qty-for="${product.id}"]`);
+            const qty = qtySelect instanceof HTMLSelectElement ? Number(qtySelect.value) : 1;
+            addToCart(product, Number.isFinite(qty) && qty > 0 ? qty : 1);
+            return;
+          }
+
+          if (action === "details") {
+            const img = document.querySelector(`img[data-lightbox-src][data-product-id="${product.id}"]`);
+            if (img instanceof HTMLImageElement) img.click();
+          }
+        });
+
+        document.addEventListener("change", (e) => {
+          const t = e.target;
+          if (!(t instanceof HTMLElement)) return;
+          if (!t.matches("[data-cart-qty]")) return;
+          const itemEl = t.closest("[data-cart-key]");
+          if (!(itemEl instanceof HTMLElement)) return;
+          const key = itemEl.getAttribute("data-cart-key");
+          if (!key) return;
+          const item = cart[key];
+          if (!item) return;
+          const next = t instanceof HTMLSelectElement ? Number(t.value) : item.qty;
+          if (!Number.isFinite(next) || next <= 0) return;
+          cart[key] = { ...item, qty: next };
+          saveCart(cart);
+          renderCart();
+        });
+
+        document.addEventListener("click", (e) => {
+          const t = e.target;
+          if (!(t instanceof HTMLElement)) return;
+          if (!t.matches("[data-remove]")) return;
+          const itemEl = t.closest("[data-cart-key]");
+          if (!(itemEl instanceof HTMLElement)) return;
+          const key = itemEl.getAttribute("data-cart-key");
+          if (!key) return;
+          delete cart[key];
+          saveCart(cart);
+          renderCart();
+        });
+      })();
+    </script>
+  </body>
+</html>

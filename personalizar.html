@@ -1,0 +1,2008 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MundoKids | Personalizar</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237fb0c8'/%3E%3Cstop offset='1' stop-color='%235f9fbf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='28' font-weight='900' fill='white'%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fbfaf8;
+        --surface: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --primary: #7fb0c8;
+        --primary-strong: #5f9fbf;
+        --border: rgba(31, 41, 55, 0.12);
+        --shadow: 0 14px 40px rgba(31, 41, 55, 0.12);
+        --shadow-soft: 0 10px 30px rgba(31, 41, 55, 0.08);
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        background: rgba(251, 250, 248, 0.85);
+        border-bottom: 1px solid var(--border);
+        padding-top: 20px;
+        padding-bottom: 18px;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      nav {
+        padding: 18px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(127, 176, 200, 1), rgba(127, 176, 200, 0.5));
+        display: grid;
+        place-items: center;
+        color: white;
+        box-shadow: 0 10px 24px rgba(127, 176, 200, 0.35);
+        font-weight: 900;
+      }
+
+      .nav-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+        flex: 1;
+      }
+
+      .nav-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .nav-links a:hover {
+        border-color: var(--border);
+        background: rgba(255, 255, 255, 0.7);
+        color: var(--text);
+      }
+
+      .nav-links a[aria-current="page"] {
+        color: var(--text);
+      }
+
+      .nav-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.8);
+        display: grid;
+        place-items: center;
+        color: rgba(31, 41, 55, 0.75);
+        cursor: pointer;
+        position: relative;
+      }
+
+      .badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: rgba(31, 41, 55, 0.95);
+        color: white;
+        font-size: 11px;
+        display: grid;
+        place-items: center;
+        border: 2px solid var(--bg);
+        font-weight: 900;
+      }
+
+      .user-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.8);
+        cursor: pointer;
+      }
+
+      .avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background: rgba(127, 176, 200, 0.25);
+        color: rgba(31, 41, 55, 0.85);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 12px;
+      }
+
+      .user-name {
+        font-weight: 900;
+        font-size: 13px;
+        color: rgba(31, 41, 55, 0.9);
+      }
+
+      .user-menu-wrap {
+        position: relative;
+      }
+
+      .user-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        width: 220px;
+        border-radius: 16px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: var(--shadow-soft);
+        padding: 8px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .user-menu[hidden] {
+        display: none;
+      }
+
+      .menu-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(31, 41, 55, 0.1);
+        background: rgba(251, 250, 248, 0.9);
+        color: var(--text);
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .menu-item:hover {
+        background: white;
+      }
+
+      .menu-item.danger {
+        border-color: rgba(239, 68, 68, 0.22);
+        background: rgba(254, 242, 242, 0.95);
+        color: rgba(185, 28, 28, 1);
+      }
+
+      .menu-item.danger:hover {
+        background: rgba(254, 226, 226, 0.95);
+      }
+
+      main {
+        padding: 34px 0 120px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        align-items: start;
+      }
+
+      .viewer {
+        border-radius: 22px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: var(--shadow-soft);
+        padding: 18px;
+      }
+
+      .viewer-frame {
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(31, 41, 55, 0.08);
+        background: radial-gradient(circle at 30% 30%, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.01));
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 360px;
+      }
+
+      .viewer-frame img {
+        width: 100%;
+        max-width: 520px;
+        height: auto;
+        object-fit: contain;
+        padding: 18px;
+      }
+
+      .hint {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.85);
+        font-size: 12px;
+        font-weight: 900;
+        color: rgba(31, 41, 55, 0.75);
+      }
+
+      .thumb-nav {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .thumb-arrow {
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: var(--shadow-soft);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 20px;
+        color: rgba(31, 41, 55, 0.8);
+      }
+
+      .thumb-arrow:hover {
+        background: white;
+      }
+
+      .frame-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+      }
+
+      .frame-arrow.prev {
+        left: 12px;
+      }
+
+      .frame-arrow.next {
+        right: 12px;
+      }
+
+      .model-count {
+        position: absolute;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.85);
+        font-size: 12px;
+        font-weight: 900;
+        color: rgba(31, 41, 55, 0.75);
+        min-width: 70px;
+      }
+
+      .thumbs {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-behavior: smooth;
+        padding: 4px;
+        width: min(520px, 100%);
+      }
+
+      .thumbs::-webkit-scrollbar {
+        height: 0;
+      }
+
+      .thumb {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.8);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .thumb.is-active {
+        box-shadow: 0 0 0 4px rgba(127, 176, 200, 0.2);
+        border-color: rgba(127, 176, 200, 0.55);
+      }
+
+      .panel {
+        border-radius: 22px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: var(--shadow-soft);
+        padding: 18px;
+      }
+
+      .title h1 {
+        margin: 0;
+        font-size: clamp(26px, 3vw, 38px);
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+      }
+
+      .title p {
+        margin: 10px 0 0;
+        color: rgba(107, 114, 128, 0.95);
+        font-size: 13px;
+      }
+
+      .step {
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(31, 41, 55, 0.08);
+      }
+
+      .step:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 18px;
+      }
+
+      .step-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .step-head strong {
+        font-size: 12px;
+        letter-spacing: -0.01em;
+      }
+
+      .chips {
+        font-size: 11px;
+        font-weight: 900;
+        color: rgba(31, 41, 55, 0.75);
+        background: rgba(251, 250, 248, 0.95);
+        border: 1px solid rgba(31, 41, 55, 0.1);
+        padding: 6px 10px;
+        border-radius: 999px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .card-btn {
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 14px 12px;
+        display: grid;
+        gap: 6px;
+        cursor: pointer;
+        text-align: center;
+      }
+
+      .card-btn span {
+        font-size: 12px;
+        color: rgba(107, 114, 128, 0.95);
+        font-weight: 900;
+      }
+
+      .card-btn.is-active {
+        border-color: rgba(95, 159, 191, 0.7);
+        box-shadow: 0 0 0 4px rgba(127, 176, 200, 0.2);
+      }
+
+      .swatch-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .swatch-row label {
+        font-size: 12px;
+        color: rgba(107, 114, 128, 0.95);
+        font-weight: 800;
+      }
+
+      .swatches {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .swatch {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.14);
+        background: #fff;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .swatch.is-selected {
+        outline: 4px solid rgba(127, 176, 200, 0.28);
+        outline-offset: 2px;
+      }
+
+      .swatch.is-disabled,
+      .swatch:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      .swatch.is-disabled {
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+      }
+
+      .sizes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .size {
+        min-width: 44px;
+        height: 34px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.85);
+        cursor: pointer;
+        font-weight: 900;
+        font-size: 12px;
+        color: rgba(31, 41, 55, 0.85);
+      }
+
+      .size.is-active {
+        border-color: rgba(95, 159, 191, 0.7);
+        box-shadow: 0 0 0 4px rgba(127, 176, 200, 0.2);
+      }
+
+      .radios {
+        display: grid;
+        gap: 10px;
+      }
+
+      .radio-card {
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 12px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        cursor: pointer;
+      }
+
+      .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        border: 2px solid rgba(31, 41, 55, 0.25);
+        margin-top: 3px;
+      }
+
+      .radio-card.is-active .dot {
+        border-color: rgba(95, 159, 191, 0.8);
+        background: rgba(127, 176, 200, 0.55);
+      }
+
+      .radio-card strong {
+        display: block;
+        font-size: 12px;
+      }
+
+      .radio-card span {
+        display: block;
+        font-size: 11px;
+        color: rgba(107, 114, 128, 0.95);
+        margin-top: 2px;
+      }
+
+      .inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 900;
+        color: rgba(31, 41, 55, 0.85);
+        margin-bottom: 6px;
+      }
+
+      .field input {
+        width: 100%;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(251, 250, 248, 1);
+        border-radius: 12px;
+        padding: 11px 12px;
+        font: inherit;
+        outline: none;
+      }
+
+      .field input:focus {
+        border-color: rgba(127, 176, 200, 0.55);
+        box-shadow: 0 0 0 4px rgba(127, 176, 200, 0.22);
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 12px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.9);
+        margin-top: 10px;
+      }
+
+      .toggle-row strong {
+        font-size: 12px;
+      }
+
+      .toggle-row span {
+        display: block;
+        font-size: 11px;
+        color: rgba(107, 114, 128, 0.95);
+        margin-top: 2px;
+      }
+
+      .switch {
+        width: 42px;
+        height: 24px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(31, 41, 55, 0.08);
+        position: relative;
+        cursor: pointer;
+        flex: 0 0 auto;
+      }
+
+      .switch::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: white;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        transition: transform 150ms ease, background 150ms ease;
+      }
+
+      .switch.is-on {
+        background: rgba(127, 176, 200, 0.55);
+      }
+
+      .switch.is-on::after {
+        transform: translateX(18px);
+      }
+
+      .bottom-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        border-top: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(251, 250, 248, 0.92);
+        backdrop-filter: blur(10px);
+      }
+
+      .bottom-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .price {
+        display: grid;
+        gap: 2px;
+      }
+
+      .price span {
+        font-size: 11px;
+        color: rgba(107, 114, 128, 0.95);
+        font-weight: 900;
+        letter-spacing: 0.02em;
+      }
+
+      .price strong {
+        font-size: 28px;
+        letter-spacing: -0.03em;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-weight: 900;
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .btn-secondary {
+        border-color: rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.85);
+        color: rgba(31, 41, 55, 0.85);
+      }
+
+      .btn-secondary:hover {
+        background: white;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 14px 30px rgba(127, 176, 200, 0.35);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-strong);
+      }
+
+      .cart {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .cart[hidden] {
+        display: none;
+      }
+
+      .cart-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.55);
+      }
+
+      .cart-panel {
+        position: relative;
+        margin-left: auto;
+        height: 100%;
+        width: min(440px, calc(100vw - 18px));
+        background: white;
+        border-left: 1px solid rgba(31, 41, 55, 0.12);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+
+      .cart-head {
+        padding: 14px 14px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+      }
+
+      .cart-head strong {
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+
+      .cart-close {
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.14);
+        background: rgba(255, 255, 255, 0.9);
+        cursor: pointer;
+        font-weight: 900;
+      }
+
+      .cart-close:hover {
+        background: white;
+      }
+
+      .cart-items {
+        padding: 14px;
+        overflow: auto;
+        display: grid;
+        gap: 12px;
+      }
+
+      .cart-empty {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .cart-item {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 12px;
+        border: 1px solid rgba(31, 41, 55, 0.1);
+        border-radius: 16px;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .cart-item img {
+        width: 72px;
+        height: 72px;
+        border-radius: 14px;
+        object-fit: cover;
+        border: 1px solid rgba(31, 41, 55, 0.08);
+        background: rgba(0, 0, 0, 0.02);
+      }
+
+      .cart-item-main {
+        display: grid;
+        gap: 6px;
+        align-content: start;
+      }
+
+      .cart-item-main strong {
+        font-size: 13px;
+        line-height: 1.15;
+      }
+
+      .cart-item-main .meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .cart-item-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .qty-select {
+        width: 100%;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 12px;
+        padding: 9px 10px;
+        font: inherit;
+        color: var(--text);
+        font-weight: 800;
+        font-size: 12px;
+      }
+
+      .remove {
+        border: 0;
+        background: transparent;
+        color: rgba(239, 68, 68, 0.95);
+        font-weight: 900;
+        cursor: pointer;
+        padding: 0;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .cart-foot {
+        padding: 14px;
+        border-top: 1px solid rgba(31, 41, 55, 0.08);
+        display: grid;
+        gap: 10px;
+        background: rgba(251, 250, 248, 0.7);
+      }
+
+      .cart-total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-weight: 900;
+        font-size: 13px;
+      }
+
+      .review-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 95;
+      }
+      .review-modal[hidden] {
+        display: none;
+      }
+      .review-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.55);
+        backdrop-filter: blur(6px);
+      }
+      .review-panel {
+        position: relative;
+        width: min(560px, calc(100vw - 28px));
+        margin: 8vh auto 0;
+        border-radius: 18px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 18px 50px rgba(15, 23, 42, 0.22);
+        overflow: hidden;
+      }
+      .review-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+      }
+      .review-close {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+        cursor: pointer;
+        font-weight: 900;
+      }
+      .review-body {
+        padding: 14px 16px 16px;
+        display: grid;
+        gap: 12px;
+      }
+      .review-field {
+        display: grid;
+        gap: 6px;
+      }
+      .review-field label {
+        font-size: 12px;
+        color: rgba(107, 114, 128, 0.95);
+        font-weight: 800;
+      }
+      .review-field select,
+      .review-field textarea {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: #ffffff;
+        padding: 10px 12px;
+        font: inherit;
+        font-weight: 800;
+        color: var(--text);
+        outline: none;
+      }
+      .review-field textarea {
+        min-height: 110px;
+        resize: vertical;
+        font-weight: 700;
+      }
+      .review-note {
+        padding: 0 16px 14px;
+        font-size: 12px;
+        color: rgba(107, 114, 128, 0.95);
+      }
+      .review-note.is-error {
+        color: rgba(185, 28, 28, 0.95);
+        font-weight: 900;
+      }
+      .review-note.is-success {
+        color: rgba(22, 101, 52, 0.95);
+        font-weight: 900;
+      }
+      .review-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 12px 16px 16px;
+        border-top: 1px solid rgba(31, 41, 55, 0.08);
+      }
+
+      @media (max-width: 980px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav aria-label="Navegación">
+          <a class="brand" href="dashboard.html">
+            <span class="brand-mark">K</span>
+            <span>MUNDO KIDS</span>
+          </a>
+
+          <ul class="nav-links" aria-label="Secciones">
+            <li><a href="historia.html">Nuestra historia</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="personalizar.html" aria-current="page">Personaliza tu calzado</a></li>
+            <li><a href="dashboard.html#pedidos">Pedidos</a></li>
+          </ul>
+
+          <div class="nav-actions" aria-label="Acciones">
+            <button type="button" class="icon-btn" id="cart-btn" aria-label="Carrito">
+              <span class="badge" id="cart-count">0</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6 6h15l-1.5 9h-12z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M6 6 5 3H2"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </button>
+
+            <div class="user-menu-wrap">
+              <button type="button" class="user-chip" id="user-chip" aria-label="Usuario">
+                <span class="avatar" id="avatar">U</span>
+                <span class="user-name" id="user-name">Usuario</span>
+              </button>
+              <div class="user-menu" id="user-menu" hidden>
+                <button type="button" class="menu-item" id="leave-review">Dejar reseña</button>
+                <button type="button" class="menu-item danger" id="logout">Salir</button>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="layout">
+          <section class="viewer" aria-label="Vista previa">
+            <div class="viewer-frame">
+              <div class="hint">Arrastra para rotar</div>
+              <button type="button" class="thumb-arrow frame-arrow prev" aria-label="Anterior" data-model-step="-1">
+                ‹
+              </button>
+              <img id="shoe-preview" src="imagenes/zapato1.jpg" alt="Vista del calzado" />
+              <button type="button" class="thumb-arrow frame-arrow next" aria-label="Siguiente" data-model-step="1">
+                ›
+              </button>
+              <div class="model-count" id="model-count">1/7</div>
+            </div>
+            <div class="thumb-nav" aria-label="Seleccionar zapato">
+              <button type="button" class="thumb-arrow" id="model-prev" aria-label="Anterior">‹</button>
+              <div class="thumbs" id="model-thumbs" aria-label="Modelos">
+                <button type="button" class="thumb is-active" data-model-index="0" aria-label="Zapato 1">
+                  <img src="imagenes/zapato1.jpg" alt="" />
+                </button>
+                <button type="button" class="thumb" data-model-index="1" aria-label="Zapato 2">
+                  <img src="imagenes/zapato2.jpg" alt="" />
+                </button>
+                <button type="button" class="thumb" data-model-index="2" aria-label="Zapato 3">
+                  <img src="imagenes/zapato3.jpg" alt="" />
+                </button>
+                <button type="button" class="thumb" data-model-index="3" aria-label="Zapato 4">
+                  <img src="imagenes/zapato4.jpg" alt="" />
+                </button>
+                <button type="button" class="thumb" data-model-index="4" aria-label="Zapato 5">
+                  <img src="imagenes/zapato5.jpg" alt="" />
+                </button>
+                <button type="button" class="thumb" data-model-index="5" aria-label="Zapato 6">
+                  <img src="imagenes/zapato6.jpg" alt="" />
+                </button>
+                <button type="button" class="thumb" data-model-index="6" aria-label="Zapato 7">
+                  <img src="imagenes/zapato7.jpg" alt="" />
+                </button>
+              </div>
+              <button type="button" class="thumb-arrow" id="model-next" aria-label="Siguiente">›</button>
+            </div>
+          </section>
+
+          <section class="panel" aria-label="Configurador">
+            <div class="title">
+              <h1>Diseña su par ideal</h1>
+              <p>Personaliza cada detalle para asegurar comodidad y estilo.</p>
+            </div>
+
+            <div class="step">
+              <div class="step-head">
+                <strong>1. Tipo de calzado</strong>
+                <span class="chips" id="step-pill">Paso 1/5</span>
+              </div>
+              <div class="cards" aria-label="Tipo de calzado">
+                <button type="button" class="card-btn is-active" data-type="deportivo"><span>Deportivo</span></button>
+                <button type="button" class="card-btn" data-type="casual"><span>Casual</span></button>
+                <button type="button" class="card-btn" data-type="ortopedico"><span>Ortopédico</span></button>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-head">
+                <strong>2. Personalización de colores</strong>
+              </div>
+
+              <div class="swatch-row">
+                <label>Parte superior</label>
+                <div class="swatches" aria-label="Color parte superior">
+                  <button type="button" class="swatch is-selected" data-color="beig" aria-label="Arena" style="background:#d9c6b0"></button>
+                  <button type="button" class="swatch" data-color="blanco" aria-label="Blanco puro" style="background:#ffffff"></button>
+                  <button type="button" class="swatch" data-color="azul" aria-label="Azul" style="background:#7fb0c8"></button>
+                  <button type="button" class="swatch" data-color="rojo" aria-label="Rojo" style="background:#ef4444"></button>
+                  <button type="button" class="swatch" data-color="rosado" aria-label="Rosado" style="background:#f6a5c7"></button>
+                  <button type="button" class="swatch" data-color="morado" aria-label="Morado" style="background:#a78bfa"></button>
+                  <button type="button" class="swatch" data-color="negro" aria-label="Negro" style="background:#111827"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-head">
+                <strong>3. Necesidad podológica</strong>
+              </div>
+              <div class="radios" aria-label="Necesidad">
+                <div class="radio-card is-active" data-need="normal">
+                  <div class="dot" aria-hidden="true"></div>
+                  <div>
+                    <strong>Uso normal</strong>
+                    <span>Desarrollo estándar sin requerimientos específicos.</span>
+                  </div>
+                </div>
+                <div class="radio-card" data-need="pie-plano">
+                  <div class="dot" aria-hidden="true"></div>
+                  <div>
+                    <strong>Pie plano</strong>
+                    <span>Soporte de arco reforzado y contrafuerte rígido para alinear la pisada.</span>
+                  </div>
+                </div>
+                <div class="radio-card" data-need="soporte-especial">
+                  <div class="dot" aria-hidden="true"></div>
+                  <div>
+                    <strong>Soporte especial</strong>
+                    <span>Plantilla a medida. Requiere subir diagnóstico médico.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-head">
+                <strong>4. Talla (COL)</strong>
+              </div>
+              <div class="sizes" aria-label="Tallas">
+                <button type="button" class="size" data-size="22">22</button>
+                <button type="button" class="size" data-size="23">23</button>
+                <button type="button" class="size is-active" data-size="24">24</button>
+                <button type="button" class="size" data-size="25">25</button>
+                <button type="button" class="size" data-size="26">26</button>
+                <button type="button" class="size" data-size="27">27</button>
+                <button type="button" class="size" data-size="28">28</button>
+                <button type="button" class="size" data-size="29">29</button>
+              </div>
+
+              <div style="height: 12px"></div>
+              <div class="step-head" style="margin-bottom: 8px">
+                <strong>Medidas exactas (Opcional)</strong>
+              </div>
+              <div class="inputs">
+                <div class="field">
+                  <label for="len">Largo (cm)</label>
+                  <input id="len" inputmode="decimal" />
+                </div>
+                <div class="field">
+                  <label for="wid">Ancho (cm)</label>
+                  <input id="wid" inputmode="decimal" />
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-head">
+                <strong>5. Toque final</strong>
+              </div>
+              <div class="field">
+                <label for="kid">Nombre del niño (Grabado interior)</label>
+                <input id="kid" autocomplete="off" />
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>Refuerzo en puntera</strong>
+                  <span>Ideal para niños muy activos (+$15.000)</span>
+                </div>
+                <button type="button" class="switch" id="toe-toggle" aria-label="Refuerzo"></button>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>Plantilla Especial Premium</strong>
+                  <span>Mayor transpirabilidad (+$25.000)</span>
+                </div>
+                <button type="button" class="switch" id="ins-toggle" aria-label="Plantilla premium"></button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div class="bottom-bar" role="region" aria-label="Resumen">
+      <div class="bottom-inner">
+        <div class="price">
+          <span>Precio estimado</span>
+          <strong id="price">$0</strong>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="save-design">Guardar diseño</button>
+          <button type="button" class="btn btn-primary" id="add-to-cart">Agregar al carrito</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="cart-drawer" class="cart" hidden>
+      <div class="cart-backdrop" data-cart-close></div>
+      <div class="cart-panel" role="dialog" aria-modal="true" aria-label="Carrito">
+        <div class="cart-head">
+          <strong>Carrito</strong>
+          <button type="button" class="cart-close" data-cart-close aria-label="Cerrar">×</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-foot">
+          <div class="cart-total">
+            <span>Total</span>
+            <span id="cart-total">$0 COP</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="cart-checkout">Continuar</button>
+          <a class="btn btn-secondary" href="catalogo.html">Volver al catálogo</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="review-modal" class="review-modal" hidden>
+      <div class="review-backdrop" data-review-close></div>
+      <div class="review-panel" role="dialog" aria-modal="true" aria-label="Dejar reseña">
+        <div class="review-head">
+          <strong>Dejar reseña</strong>
+          <button type="button" class="review-close" data-review-close aria-label="Cerrar">×</button>
+        </div>
+        <div class="review-body">
+          <div class="review-field">
+            <label for="review-rating">Calificación</label>
+            <select id="review-rating">
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★ (4)</option>
+              <option value="3">★★★ (3)</option>
+              <option value="2">★★ (2)</option>
+              <option value="1">★ (1)</option>
+            </select>
+          </div>
+          <div class="review-field">
+            <label for="review-text">Reseña</label>
+            <textarea id="review-text"></textarea>
+          </div>
+        </div>
+        <div class="review-note" id="review-note" hidden></div>
+        <div class="review-actions">
+          <button type="button" class="btn btn-secondary" data-review-close>Cancelar</button>
+          <button type="button" class="btn btn-primary" id="review-submit">Publicar</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+      const supabaseUrl = "https://qnuwgqsfqcwbnlitrers.supabase.co";
+      const supabaseAnonKey =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudXdncXNmcWN3Ym5saXRyZXJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3MTIxNzksImV4cCI6MjA5MzI4ODE3OX0.gBrp520-sYH-Ho03f5S1G4SCsSksBBvu9rubjQZSlq0";
+
+      const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+      const { data: authData } = await supabase.auth.getUser();
+      const user = authData.user;
+      if (!user) {
+        const file = window.location.pathname.split("/").pop() || "personalizar.html";
+        window.location.href = `login.html?redirect=${encodeURIComponent(file)}`;
+      }
+
+      const userName = document.getElementById("user-name");
+      const avatar = document.getElementById("avatar");
+      const logout = document.getElementById("logout");
+      const leaveReview = document.getElementById("leave-review");
+      const reviewModal = document.getElementById("review-modal");
+      const reviewRating = document.getElementById("review-rating");
+      const reviewText = document.getElementById("review-text");
+      const reviewSubmit = document.getElementById("review-submit");
+      const reviewNote = document.getElementById("review-note");
+      const userChip = document.getElementById("user-chip");
+      const userMenu = document.getElementById("user-menu");
+
+      const fallbackName = (email) => {
+        if (!email) return "Usuario";
+        const left = email.split("@")[0];
+        return left ? left.charAt(0).toUpperCase() + left.slice(1) : "Usuario";
+      };
+
+      let currentName = "Usuario";
+      const setName = (name) => {
+        const n = name || "Usuario";
+        currentName = n;
+        if (userName) userName.textContent = n;
+        if (avatar) avatar.textContent = n.trim().charAt(0).toUpperCase() || "U";
+      };
+
+      if (user) {
+        const base = fallbackName(user.email);
+        let finalName = base;
+        const metaName = user.user_metadata?.usuario;
+        if (typeof metaName === "string" && metaName.trim()) finalName = metaName.trim();
+
+        try {
+          const { data, error } = await supabase
+            .from("usuarios")
+            .select("usuario")
+            .eq("id", user.id)
+            .maybeSingle();
+          if (!error && data?.usuario) finalName = data.usuario;
+        } catch {
+        }
+        setName(finalName);
+      }
+
+      logout?.addEventListener("click", async () => {
+        await supabase.auth.signOut();
+        window.location.href = "index.html";
+      });
+
+      const closeUserMenu = () => {
+        if (userMenu) userMenu.hidden = true;
+      };
+
+      userChip?.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (!userMenu) return;
+        userMenu.hidden = !userMenu.hidden;
+      });
+
+      document.addEventListener("click", (e) => {
+        const t = e.target;
+        if (!(t instanceof Node)) return;
+        if (!userMenu || !userChip) return;
+        const wrap = userMenu.closest(".user-menu-wrap");
+        if (wrap && wrap.contains(t)) return;
+        closeUserMenu();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeUserMenu();
+      });
+
+      const openReviewModal = () => {
+        if (!reviewModal) return;
+        reviewModal.hidden = false;
+        if (reviewNote) {
+          reviewNote.hidden = true;
+          reviewNote.className = "review-note";
+          reviewNote.textContent = "";
+        }
+        if (reviewText) reviewText.focus();
+      };
+
+      const closeReviewModal = () => {
+        if (!reviewModal) return;
+        reviewModal.hidden = true;
+      };
+
+      leaveReview?.addEventListener("click", () => {
+        closeUserMenu();
+        openReviewModal();
+      });
+
+      reviewModal?.querySelectorAll("[data-review-close]").forEach((el) => {
+        el.addEventListener("click", closeReviewModal);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (reviewModal && !reviewModal.hidden && e.key === "Escape") closeReviewModal();
+      });
+
+      reviewSubmit?.addEventListener("click", async () => {
+        if (!user) return;
+        const rating = Math.max(1, Math.min(5, Number(reviewRating?.value || 5)));
+        const comentario = (reviewText?.value || "").trim();
+        if (!comentario) {
+          if (reviewNote) {
+            reviewNote.hidden = false;
+            reviewNote.className = "review-note is-error";
+            reviewNote.textContent = "Escribe una reseña.";
+          }
+          return;
+        }
+
+        if (reviewSubmit) reviewSubmit.disabled = true;
+        try {
+          const { error } = await supabase.from("resenas").insert([
+            {
+              user_id: user.id,
+              autor_nombre: currentName,
+              rating,
+              comentario,
+            },
+          ]);
+
+          if (error) {
+            if (reviewNote) {
+              reviewNote.hidden = false;
+              reviewNote.className = "review-note is-error";
+              reviewNote.textContent = error.message;
+            }
+            return;
+          }
+
+          if (reviewNote) {
+            reviewNote.hidden = false;
+            reviewNote.className = "review-note is-success";
+            reviewNote.textContent = "Reseña publicada.";
+          }
+          if (reviewText) reviewText.value = "";
+          setTimeout(closeReviewModal, 650);
+        } finally {
+          if (reviewSubmit) reviewSubmit.disabled = false;
+        }
+      });
+
+      const BASE_CART_KEY = "mundokids_cart_shop_v1";
+      const CART_KEY = user?.id ? `${BASE_CART_KEY}:${user.id}` : BASE_CART_KEY;
+
+      const loadCart = () => {
+        try {
+          const raw = localStorage.getItem(CART_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return {};
+          return parsed;
+        } catch {
+          return {};
+        }
+      };
+
+      const saveCart = (cart) => {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      };
+
+      const formatCOP = (value) => {
+        const txt = Math.round(value || 0).toString();
+        const withDots = txt.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        return `$${withDots}`;
+      };
+
+      const formatCOPFull = (value) => `${formatCOP(value)} COP`;
+
+      const priceEl = document.getElementById("price");
+      const addBtn = document.getElementById("add-to-cart");
+      const saveBtn = document.getElementById("save-design");
+      const preview = document.getElementById("shoe-preview");
+
+      const typeButtons = Array.from(document.querySelectorAll("[data-type]"));
+      const swatches = Array.from(document.querySelectorAll("[data-color]"));
+      const needCards = Array.from(document.querySelectorAll("[data-need]"));
+      const sizeButtons = Array.from(document.querySelectorAll("[data-size]"));
+      const toeToggle = document.getElementById("toe-toggle");
+      const insToggle = document.getElementById("ins-toggle");
+      const modelThumbs = Array.from(document.querySelectorAll("[data-model-index]"));
+      const modelPrev = document.getElementById("model-prev");
+      const modelNext = document.getElementById("model-next");
+      const modelCount = document.getElementById("model-count");
+      const beigSwatch = swatches.find((b) => b.getAttribute("data-color") === "beig") || null;
+      const BEIG_BG = "#d9c6b0";
+      const GREY_BG = "#9ca3af";
+
+      const cartBtn = document.getElementById("cart-btn");
+      const cartCount = document.getElementById("cart-count");
+      const cartDrawer = document.getElementById("cart-drawer");
+      const cartItemsEl = document.getElementById("cart-items");
+      const cartTotalEl = document.getElementById("cart-total");
+      const cartCheckoutBtn = document.getElementById("cart-checkout");
+
+      const modelSources = [
+        "imagenes/zapato1.jpg",
+        "imagenes/zapato2.jpg",
+        "imagenes/zapato3.jpg",
+        "imagenes/zapato4.jpg",
+        "imagenes/zapato5.jpg",
+        "imagenes/zapato6.jpg",
+        "imagenes/zapato7.jpg",
+      ];
+
+      const variantsByModel = {
+        1: {
+          beig: "imagenes/zapato1.jpg",
+          blanco: "imagenes/zapato1blanco.png",
+          azul: "imagenes/zapato1Azul.png",
+          negro: "imagenes/zapato1negro.png",
+          rosado: "imagenes/zapato1rosado.png",
+          morado: "imagenes/zapato1morado.png",
+        },
+        2: {
+          beig: "imagenes/zapato2.jpg",
+          blanco: "imagenes/zapato2blanco.png",
+          azul: "imagenes/zapato2azul.png",
+          rosado: "imagenes/zapato2rosado.png",
+          morado: "imagenes/zapato2morado.png",
+        },
+        3: {
+          beig: "imagenes/zapato3.jpg",
+          blanco: "imagenes/zapato3blanco.png",
+          azul: "imagenes/zapato3azul.png",
+          negro: "imagenes/zapato3negro.png",
+          rosado: "imagenes/zapato3rosado.png",
+          morado: "imagenes/zapato3morado.png",
+        },
+        4: {
+          beig: "imagenes/zapato4.jpg",
+          blanco: "imagenes/zapato4blanco.png",
+          azul: "imagenes/zapato4azul.png",
+          rosado: "imagenes/zapato4rosado.png",
+        },
+        5: {
+          beig: "imagenes/zapato5.jpg",
+          blanco: "imagenes/zapato5blanco.png",
+          azul: "imagenes/zapato5azul.png",
+          rosado: "imagenes/zapato5rosado.png",
+          morado: "imagenes/zapato5morado.png",
+        },
+        6: {
+          azul: "imagenes/zapato6.jpg",
+          beig: "imagenes/zapato6beig.png",
+          blanco: "imagenes/zapato6blanco.png",
+          rojo: "imagenes/zapato6rojo.png",
+          negro: "imagenes/zapato6negro.png",
+        },
+        7: {
+          beig: "imagenes/zapato7.jpg",
+          blanco: "imagenes/zapato7blanco.png",
+          azul: "imagenes/zapato7azul.png",
+          rojo: "imagenes/zapato7rojo.png",
+          negro: "imagenes/zapato7negro.png",
+        },
+      };
+
+      const state = {
+        type: "deportivo",
+        color: "beig",
+        need: "normal",
+        size: 24,
+        toe: false,
+        ins: false,
+        modelIndex: 0,
+        lastSavedDesignId: null,
+      };
+
+      const basePriceByType = {
+        deportivo: 150000,
+        casual: 135000,
+        ortopedico: 165000,
+      };
+
+      const extraByNeed = {
+        normal: 0,
+        "pie-plano": 15000,
+        "soporte-especial": 25000,
+      };
+
+      const computePrice = () => {
+        const base = basePriceByType[state.type] || 150000;
+        const needExtra = extraByNeed[state.need] || 0;
+        const toeExtra = state.toe ? 15000 : 0;
+        const insExtra = state.ins ? 25000 : 0;
+        return base + needExtra + toeExtra + insExtra;
+      };
+
+      const updatePrice = () => {
+        const total = computePrice();
+        if (priceEl) priceEl.textContent = formatCOP(total);
+      };
+
+      const normalizeIndex = (index) => {
+        const len = modelSources.length;
+        if (len === 0) return 0;
+        return ((index % len) + len) % len;
+      };
+
+      const getAvailableColorsForModel = (modelIndex) => {
+        const modelNumber = modelIndex + 1;
+        const variants = variantsByModel[modelNumber];
+        if (!variants) return new Set(["beig"]);
+        return new Set(Object.keys(variants));
+      };
+
+      const getPreviewSrc = (modelIndex, color) => {
+        const modelNumber = modelIndex + 1;
+        const variants = variantsByModel[modelNumber];
+        if (variants && variants[color]) return variants[color];
+        if (variants && variants.beig) return variants.beig;
+        if (variants) {
+          const first = Object.values(variants)[0];
+          if (typeof first === "string") return first;
+        }
+        return modelSources[modelIndex] || modelSources[0];
+      };
+
+      const buildDesign = () => {
+        const price = computePrice();
+        const image = getPreviewSrc(state.modelIndex, state.color);
+        const title = `Calzado ${state.type} personalizado (Zapato ${state.modelIndex + 1})`;
+        const key = `custom:${state.modelIndex + 1}:${state.type}:${state.color}:${state.size}:${state.need}:${state.toe ? 1 : 0}:${state.ins ? 1 : 0}`;
+        const config = {
+          model: state.modelIndex + 1,
+          type: state.type,
+          color: state.color,
+          size: state.size,
+          need: state.need,
+          toe: state.toe,
+          ins: state.ins,
+          image,
+          price_cop: price,
+        };
+        return { title, key, image, price, config };
+      };
+
+      const saveDesignToDb = async ({ title, image, price, config }) => {
+        const { data, error } = await supabase
+          .from("disenos_calzado")
+          .insert([
+            {
+              user_id: user.id,
+              nombre: title,
+              config,
+              modelo: config.model,
+              tipo: config.type,
+              color: config.color,
+              talla: config.size,
+              necesidad: config.need,
+              imagen_preview: image,
+              precio_cop: price,
+            },
+          ])
+          .select("id")
+          .single();
+
+        if (error) throw error;
+        return data?.id || null;
+      };
+
+      const ensureValidColorForModel = (modelIndex) => {
+        const modelNumber = modelIndex + 1;
+        if (beigSwatch) {
+          const shouldLookGrey = modelNumber === 7;
+          beigSwatch.style.background = shouldLookGrey ? GREY_BG : BEIG_BG;
+          beigSwatch.setAttribute("aria-label", shouldLookGrey ? "Gris" : "Arena");
+        }
+        const allowed = getAvailableColorsForModel(modelIndex);
+        swatches.forEach((b) => {
+          const c = b.getAttribute("data-color");
+          const ok = !!c && allowed.has(c);
+          b.disabled = !ok;
+          b.classList.toggle("is-disabled", !ok);
+        });
+        const fallback = allowed.has("beig") ? "beig" : Array.from(allowed)[0] || "beig";
+        const preferred = modelNumber === 6 && allowed.has("azul") ? "azul" : fallback;
+        if (!allowed.has(state.color)) {
+          setColor(preferred);
+          return;
+        }
+        if (modelNumber === 6 && state.color === "beig" && allowed.has("azul")) {
+          setColor("azul");
+        }
+      };
+
+      const setModel = (index) => {
+        const i = normalizeIndex(index);
+        state.modelIndex = i;
+        ensureValidColorForModel(i);
+        if (preview instanceof HTMLImageElement) preview.src = getPreviewSrc(i, state.color);
+        if (modelCount instanceof HTMLElement) modelCount.textContent = `${i + 1}/${modelSources.length}`;
+        modelThumbs.forEach((t) => {
+          const n = Number(t.getAttribute("data-model-index"));
+          t.classList.toggle("is-active", Number.isFinite(n) && n === i);
+        });
+        const activeThumb = modelThumbs.find((t) => Number(t.getAttribute("data-model-index")) === i);
+        if (activeThumb instanceof HTMLElement) {
+          activeThumb.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      };
+
+      const setColor = (color) => {
+        state.color = color;
+        swatches.forEach((b) => b.classList.toggle("is-selected", b.getAttribute("data-color") === color));
+        if (preview instanceof HTMLImageElement) preview.src = getPreviewSrc(state.modelIndex, color);
+      };
+
+      typeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.getAttribute("data-type");
+          if (!t) return;
+          state.type = t;
+          typeButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+          updatePrice();
+        });
+      });
+
+      swatches.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const c = btn.getAttribute("data-color");
+          if (!c) return;
+          setColor(c);
+        });
+      });
+
+      modelThumbs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const n = Number(btn.getAttribute("data-model-index"));
+          if (!Number.isFinite(n)) return;
+          setModel(n);
+        });
+      });
+
+      modelPrev?.addEventListener("click", () => setModel(state.modelIndex - 1));
+      modelNext?.addEventListener("click", () => setModel(state.modelIndex + 1));
+      document.querySelectorAll("[data-model-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const step = Number(btn.getAttribute("data-model-step"));
+          if (!Number.isFinite(step) || step === 0) return;
+          setModel(state.modelIndex + step);
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const t = e.target;
+        if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement) return;
+        if (e.key === "ArrowLeft") setModel(state.modelIndex - 1);
+        if (e.key === "ArrowRight") setModel(state.modelIndex + 1);
+      });
+
+      needCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const v = card.getAttribute("data-need");
+          if (!v) return;
+          state.need = v;
+          needCards.forEach((x) => x.classList.toggle("is-active", x === card));
+          updatePrice();
+        });
+      });
+
+      sizeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const v = btn.getAttribute("data-size");
+          const n = Number(v);
+          if (!Number.isFinite(n)) return;
+          state.size = n;
+          sizeButtons.forEach((x) => x.classList.toggle("is-active", x === btn));
+        });
+      });
+
+      const toggleSwitch = (el, key) => {
+        if (!(el instanceof HTMLElement)) return;
+        const next = !state[key];
+        state[key] = next;
+        el.classList.toggle("is-on", next);
+        updatePrice();
+      };
+
+      toeToggle?.addEventListener("click", () => toggleSwitch(toeToggle, "toe"));
+      insToggle?.addEventListener("click", () => toggleSwitch(insToggle, "ins"));
+
+      const getCartCount = (cart) =>
+        Object.values(cart).reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+
+      const getCartTotal = (cart) =>
+        Object.values(cart).reduce(
+          (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0),
+          0
+        );
+
+      const updateCartBadge = () => {
+        const cart = loadCart();
+        if (cartCount) cartCount.textContent = String(getCartCount(cart));
+      };
+
+      const openCart = () => {
+        if (!cartDrawer) return;
+        cartDrawer.hidden = false;
+        document.body.style.overflow = "hidden";
+      };
+
+      const closeCart = () => {
+        if (!cartDrawer) return;
+        cartDrawer.hidden = true;
+        document.body.style.overflow = "";
+      };
+
+      const renderCart = () => {
+        if (!cartItemsEl || !cartTotalEl) return;
+        const cart = loadCart();
+        const entries = Object.values(cart);
+        if (entries.length === 0) {
+          cartItemsEl.innerHTML = `<p class="cart-empty">Tu carrito está vacío.</p>`;
+        } else {
+          cartItemsEl.innerHTML = entries
+            .map((item) => {
+              const qtyOptions = Array.from({ length: 10 }, (_, i) => i + 1)
+                .map((n) => `<option value="${n}" ${n === item.qty ? "selected" : ""}>${n}</option>`)
+                .join("");
+              const sizeTxt = item.size ? `Talla EU ${item.size}` : "";
+              return `
+                <div class="cart-item" data-cart-key="${item.key}">
+                  <img src="${item.image}" alt="${item.title}" />
+                  <div class="cart-item-main">
+                    <strong>${item.title}</strong>
+                    <div class="meta">${sizeTxt}</div>
+                    <div class="cart-item-row">
+                      <select class="qty-select" data-cart-qty aria-label="Cantidad">
+                        ${qtyOptions}
+                      </select>
+                      <button type="button" class="remove" data-remove aria-label="Eliminar">Eliminar</button>
+                    </div>
+                    <div class="meta">${formatCOPFull(item.price)}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+
+        cartTotalEl.textContent = formatCOPFull(getCartTotal(cart));
+        updateCartBadge();
+      };
+
+      cartBtn?.addEventListener("click", () => {
+        renderCart();
+        openCart();
+      });
+
+      cartDrawer?.querySelectorAll("[data-cart-close]").forEach((el) => {
+        el.addEventListener("click", closeCart);
+      });
+
+      cartCheckoutBtn?.addEventListener("click", () => {
+        const cart = loadCart();
+        const entries = Object.values(cart);
+        if (entries.length === 0) {
+          window.alert("Tu carrito está vacío.");
+          return;
+        }
+        const missing = entries.filter((it) => it?.id === "custom" && !it?.diseno_id);
+        if (missing.length) {
+          const canRetry = missing.every((it) => it && typeof it === "object" && it.config);
+          if (!canRetry) {
+            window.alert("No se pudo validar el diseño para comprar. Vuelve a agregar tu diseño al carrito.");
+            return;
+          }
+          (async () => {
+            try {
+              cartCheckoutBtn.disabled = true;
+              cartCheckoutBtn.textContent = "Validando...";
+              const nextCart = { ...cart };
+              for (const it of missing) {
+                const designId = await saveDesignToDb({
+                  title: it.title,
+                  image: it.image,
+                  price: it.price,
+                  config: it.config,
+                });
+                nextCart[it.key] = { ...it, diseno_id: designId };
+              }
+              saveCart(nextCart);
+              window.location.href = "catalogo.html?checkout=1";
+            } catch (err) {
+              const msg = err && typeof err === "object" && "message" in err ? err.message : "";
+              window.alert(`No se pudo guardar el diseño en la base de datos.${msg ? `\n${msg}` : ""}`);
+            } finally {
+              cartCheckoutBtn.disabled = false;
+              cartCheckoutBtn.textContent = "Continuar";
+            }
+          })();
+          return;
+        }
+        window.location.href = "catalogo.html?checkout=1";
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && cartDrawer && !cartDrawer.hidden) closeCart();
+      });
+
+      document.addEventListener("change", (e) => {
+        const t = e.target;
+        if (!(t instanceof HTMLElement)) return;
+        if (!t.matches("[data-cart-qty]")) return;
+        const itemEl = t.closest("[data-cart-key]");
+        if (!(itemEl instanceof HTMLElement)) return;
+        const key = itemEl.getAttribute("data-cart-key");
+        if (!key) return;
+        const cart = loadCart();
+        const item = cart[key];
+        if (!item) return;
+        const next = t instanceof HTMLSelectElement ? Number(t.value) : item.qty;
+        if (!Number.isFinite(next) || next <= 0) return;
+        cart[key] = { ...item, qty: next };
+        saveCart(cart);
+        renderCart();
+      });
+
+      document.addEventListener("click", (e) => {
+        const t = e.target;
+        if (!(t instanceof HTMLElement)) return;
+        if (!t.matches("[data-remove]")) return;
+        const itemEl = t.closest("[data-cart-key]");
+        if (!(itemEl instanceof HTMLElement)) return;
+        const key = itemEl.getAttribute("data-cart-key");
+        if (!key) return;
+        const cart = loadCart();
+        delete cart[key];
+        saveCart(cart);
+        renderCart();
+      });
+
+      addBtn?.addEventListener("click", () => {
+        (async () => {
+          const prevText = addBtn?.textContent || "";
+          if (addBtn) {
+            addBtn.disabled = true;
+            addBtn.textContent = "Guardando...";
+          }
+
+          const { title, key, image, price, config } = buildDesign();
+          try {
+            state.lastSavedDesignId = await saveDesignToDb({ title, image, price, config });
+          } catch (err) {
+            const msg = err && typeof err === "object" && "message" in err ? err.message : "";
+            window.alert(`No se pudo guardar el diseño en la base de datos.${msg ? `\n${msg}` : ""}`);
+            return;
+          } finally {
+            if (addBtn) {
+              addBtn.disabled = false;
+              addBtn.textContent = prevText || "Agregar al carrito";
+            }
+          }
+
+          const cart = loadCart();
+          const existing = cart[key];
+          cart[key] = {
+            key,
+            id: "custom",
+            title,
+            image,
+            price,
+            size: state.size,
+            qty: (existing?.qty || 0) + 1,
+            diseno_id: state.lastSavedDesignId,
+            config,
+          };
+          saveCart(cart);
+          renderCart();
+          openCart();
+        })();
+      });
+
+      saveBtn?.addEventListener("click", () => {
+        (async () => {
+          const { title, image, price, config } = buildDesign();
+          try {
+            state.lastSavedDesignId = await saveDesignToDb({ title, image, price, config });
+            window.alert("Diseño guardado.");
+          } catch (err) {
+            const msg = err && typeof err === "object" && "message" in err ? err.message : "";
+            window.alert(`No se pudo guardar el diseño.${msg ? `\n${msg}` : ""}`);
+          }
+        })();
+      });
+
+      setColor("beig");
+      setModel(0);
+      updatePrice();
+      updateCartBadge();
+    </script>
+  </body>
+</html>

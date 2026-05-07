@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MundoKids | Admin</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237fb0c8'/%3E%3Cstop offset='1' stop-color='%235f9fbf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='56' height='56' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='28' font-weight='900' fill='white'%3EK%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fbfaf8;
+        --surface: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --primary: #7fb0c8;
+        --primary-strong: #5f9fbf;
+        --border: rgba(31, 41, 55, 0.12);
+        --shadow: 0 18px 55px rgba(31, 41, 55, 0.12);
+        --shadow-soft: 0 10px 30px rgba(31, 41, 55, 0.08);
+        --radius: 22px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        background: var(--bg);
+        color: var(--text);
+      }
+      .top {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 18px 18px 0;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.78);
+        font-weight: 900;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .pill:hover {
+        background: white;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 36px 18px 70px;
+      }
+      h1 {
+        margin: 0;
+        text-align: center;
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        font-size: clamp(34px, 4.2vw, 52px);
+      }
+      .sub {
+        margin: 10px auto 0;
+        text-align: center;
+        color: rgba(107, 114, 128, 0.95);
+        font-size: 12px;
+        max-width: 64ch;
+        line-height: 1.6;
+      }
+      .card {
+        width: min(980px, 100%);
+        margin: 26px auto 0;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(31, 41, 55, 0.08);
+        border-radius: 26px;
+        box-shadow: var(--shadow-soft);
+        padding: 22px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 22px;
+        align-items: start;
+      }
+      .drop {
+        border: 1px dashed rgba(31, 41, 55, 0.16);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.9);
+        min-height: 360px;
+        padding: 18px;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 10px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .drop-content {
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 10px;
+        z-index: 1;
+      }
+      .drop.has-image {
+        padding: 0;
+        border-style: solid;
+        border-color: rgba(31, 41, 55, 0.08);
+        background: rgba(255, 255, 255, 0.98);
+      }
+      .drop.has-image .drop-content {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .drop.is-dragover {
+        border-color: rgba(127, 176, 200, 0.7);
+        box-shadow: 0 0 0 4px rgba(127, 176, 200, 0.2);
+      }
+      .drop-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 16px;
+        background: rgba(127, 176, 200, 0.18);
+        display: grid;
+        place-items: center;
+        color: rgba(31, 41, 55, 0.75);
+      }
+      .drop strong {
+        font-size: 14px;
+        letter-spacing: -0.01em;
+        color: rgba(31, 41, 55, 0.92);
+      }
+      .drop p {
+        margin: 0;
+        color: rgba(107, 114, 128, 0.98);
+        font-size: 11px;
+        max-width: 34ch;
+        line-height: 1.55;
+      }
+      .file-btn {
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 999px;
+        padding: 10px 12px;
+        font-weight: 900;
+        cursor: pointer;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        color: rgba(31, 41, 55, 0.85);
+      }
+      .file-btn:hover {
+        background: white;
+      }
+      .preview {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 1);
+        z-index: 2;
+      }
+      .preview[hidden] {
+        display: none;
+      }
+      .preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .fields {
+        padding: 8px 4px;
+        display: grid;
+        gap: 14px;
+      }
+      .field label {
+        display: block;
+        font-size: 10px;
+        font-weight: 950;
+        color: rgba(107, 114, 128, 0.95);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .field input {
+        width: 100%;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 14px;
+        padding: 12px 12px;
+        font: inherit;
+        outline: none;
+      }
+      .field input:focus {
+        border-color: rgba(127, 176, 200, 0.75);
+        box-shadow: 0 0 0 4px rgba(127, 176, 200, 0.18);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .price {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 8px;
+        align-items: center;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.92);
+        padding: 10px 12px;
+      }
+      .price span {
+        color: rgba(107, 114, 128, 0.95);
+        font-weight: 950;
+        font-size: 12px;
+      }
+      .price input {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        outline: none;
+        font: inherit;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .chip {
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 999px;
+        padding: 9px 12px;
+        font-weight: 900;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .chip:hover {
+        background: white;
+      }
+      .chip.is-active {
+        background: rgba(127, 176, 200, 0.25);
+        border-color: rgba(127, 176, 200, 0.45);
+      }
+      .actions {
+        margin-top: 22px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+      .btn {
+        border-radius: 999px;
+        padding: 12px 16px;
+        font-weight: 950;
+        cursor: pointer;
+        border: 1px solid rgba(31, 41, 55, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+      }
+      .btn:hover {
+        background: white;
+      }
+      .btn-primary {
+        border-color: transparent;
+        background: rgba(127, 176, 200, 0.95);
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 14px 30px rgba(127, 176, 200, 0.32);
+      }
+      .btn-primary:hover {
+        background: rgba(95, 159, 191, 1);
+      }
+      .note {
+        margin: 12px 0 0;
+        text-align: right;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .note.is-success {
+        color: rgba(21, 128, 61, 1);
+      }
+      .note.is-error {
+        color: rgba(185, 28, 28, 1);
+      }
+      @media (max-width: 980px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .drop {
+          min-height: 320px;
+        }
+        .actions {
+          justify-content: stretch;
+        }
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <a class="pill" href="dashboard.html">Volver</a>
+      <button type="button" class="pill" id="logout">Salir</button>
+    </div>
+
+    <main class="wrap">
+      <h1>Publicar Nuevo Artículo</h1>
+      <p class="sub">
+        Añade un nuevo par de zapatos al catálogo de Mundo Kids.<br />
+        Asegúrate de subir imágenes de alta calidad.
+      </p>
+
+      <section class="card" aria-label="Formulario de publicación">
+        <div class="grid">
+          <div class="drop" id="dropzone" aria-label="Subir imagen">
+            <div class="drop-content">
+              <div class="drop-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M8 13l2.3 2.3L16 9.6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <strong>Sube la foto del producto</strong>
+              <p>
+                Formatos: PNG, JPG o WEBP. Máx: 10MB. Usa un fondo transparente o minimalista para
+                mantener la estética.
+              </p>
+              <label class="file-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 5v14M5 12h14"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Seleccionar archivo
+                <input type="file" id="file" accept="image/*" hidden />
+              </label>
+            </div>
+            <div class="preview" id="preview" hidden>
+              <img id="preview-img" alt="Previsualización" />
+            </div>
+          </div>
+
+          <form id="publish-form" class="fields" autocomplete="off">
+            <div class="field">
+              <label for="name">Nombre del producto</label>
+              <input id="name" name="name" />
+            </div>
+
+            <div class="field">
+              <label for="price">Precio</label>
+              <div class="price">
+                <span>$</span>
+                <input id="price" name="price" inputmode="numeric" />
+                <span>COP</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Categoría</label>
+              <div class="chips" id="category">
+                <button type="button" class="chip is-active" data-value="deportivo">Deportivo</button>
+                <button type="button" class="chip" data-value="ortopedico">Ortopédico</button>
+                <button type="button" class="chip" data-value="casual">Casual</button>
+              </div>
+              <input type="hidden" name="category" id="category-value" value="deportivo" />
+            </div>
+
+            <div class="field">
+              <label for="tags">Características (opcional)</label>
+              <input id="tags" name="tags" />
+            </div>
+
+            <div class="actions">
+              <button type="button" class="btn" id="cancel">Cancelar</button>
+              <button type="submit" class="btn btn-primary" id="publish">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"
+                    fill="rgba(255,255,255,0.25)"
+                  />
+                  <path
+                    d="M8.5 12.2 10.2 14 15.5 9"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Publicar Producto
+              </button>
+            </div>
+
+            <div class="note" id="note"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+      const supabaseUrl = "https://qnuwgqsfqcwbnlitrers.supabase.co";
+      const supabaseAnonKey =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFudXdncXNmcWN3Ym5saXRyZXJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3MTIxNzksImV4cCI6MjA5MzI4ODE3OX0.gBrp520-sYH-Ho03f5S1G4SCsSksBBvu9rubjQZSlq0";
+
+      const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+      const ADMIN_EMAIL = "Mundokids435@gmail.com";
+      const normalizeEmail = (email) => String(email || "").trim().toLowerCase();
+      const isAdminEmail = (email) => normalizeEmail(email) === normalizeEmail(ADMIN_EMAIL);
+
+      const { data: authData } = await supabase.auth.getUser();
+      const user = authData.user;
+      if (!user) {
+        window.location.href = "login.html?redirect=admin.html";
+      } else if (!isAdminEmail(user.email)) {
+        window.location.href = "dashboard.html";
+      }
+
+      const logoutBtn = document.getElementById("logout");
+      logoutBtn?.addEventListener("click", async () => {
+        await supabase.auth.signOut();
+        window.location.href = "login.html";
+      });
+
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("file");
+      const preview = document.getElementById("preview");
+      const previewImg = document.getElementById("preview-img");
+      const form = document.getElementById("publish-form");
+      const cancelBtn = document.getElementById("cancel");
+      const publishBtn = document.getElementById("publish");
+      const note = document.getElementById("note");
+      const categoryWrap = document.getElementById("category");
+      const categoryValue = document.getElementById("category-value");
+      const nameInput = document.getElementById("name");
+      const priceInput = document.getElementById("price");
+      const tagsInput = document.getElementById("tags");
+
+      if (
+        !(form instanceof HTMLFormElement) ||
+        !(publishBtn instanceof HTMLButtonElement) ||
+        !(nameInput instanceof HTMLInputElement) ||
+        !(priceInput instanceof HTMLInputElement) ||
+        !(tagsInput instanceof HTMLInputElement) ||
+        !(categoryValue instanceof HTMLInputElement)
+      ) {
+        throw new Error("UI incompleta para admin");
+      }
+
+      const setNote = (msg, kind) => {
+        if (!(note instanceof HTMLElement)) return;
+        note.textContent = msg || "";
+        note.classList.toggle("is-success", kind === "success");
+        note.classList.toggle("is-error", kind === "error");
+      };
+
+      const setLoading = (loading) => {
+        publishBtn.disabled = loading;
+        publishBtn.style.opacity = loading ? "0.85" : "";
+      };
+
+      const normalizePrice = (raw) => {
+        const cleaned = String(raw || "").replace(/[^\d]/g, "");
+        const n = Number(cleaned);
+        return Number.isFinite(n) ? n : NaN;
+      };
+
+      const parseTags = (raw) =>
+        String(raw || "")
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean);
+
+      const safeName = (value) =>
+        String(value || "")
+          .trim()
+          .replace(/\s+/g, " ")
+          .slice(0, 120);
+
+      const fileExt = (filename) => {
+        const m = String(filename || "").toLowerCase().match(/\.([a-z0-9]+)$/);
+        return m ? m[1] : "png";
+      };
+
+      const randomId = () => Math.random().toString(16).slice(2);
+
+      let selectedFile = null;
+
+      const clearPreview = () => {
+        if (dropzone instanceof HTMLElement) dropzone.classList.remove("has-image");
+        if (preview instanceof HTMLElement) preview.hidden = true;
+        if (previewImg instanceof HTMLImageElement) previewImg.removeAttribute("src");
+        selectedFile = null;
+      };
+
+      const showPreview = (file) => {
+        if (!(preview instanceof HTMLElement) || !(previewImg instanceof HTMLImageElement)) return;
+        const url = URL.createObjectURL(file);
+        previewImg.src = url;
+        preview.hidden = false;
+        if (dropzone instanceof HTMLElement) dropzone.classList.add("has-image");
+      };
+
+      const handleFile = (file) => {
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          setNote("El archivo debe ser una imagen.", "error");
+          return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          setNote("La imagen supera 10MB.", "error");
+          return;
+        }
+        selectedFile = file;
+        showPreview(file);
+        setNote("", "");
+      };
+
+      if (fileInput instanceof HTMLInputElement) {
+        fileInput.addEventListener("change", () => {
+          const file = fileInput.files?.[0] || null;
+          if (!file) return;
+          handleFile(file);
+        });
+      }
+
+      if (dropzone instanceof HTMLElement) {
+        dropzone.addEventListener("click", () => {
+          if (fileInput instanceof HTMLInputElement) fileInput.click();
+        });
+        dropzone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          dropzone.classList.add("is-dragover");
+        });
+        dropzone.addEventListener("dragleave", () => dropzone.classList.remove("is-dragover"));
+        dropzone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("is-dragover");
+          const file = e.dataTransfer?.files?.[0] || null;
+          if (!file) return;
+          if (fileInput instanceof HTMLInputElement) {
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            fileInput.files = dt.files;
+          }
+          handleFile(file);
+        });
+      }
+
+      if (categoryWrap instanceof HTMLElement && categoryValue instanceof HTMLInputElement) {
+        categoryWrap.addEventListener("click", (e) => {
+          const t = e.target;
+          if (!(t instanceof HTMLElement)) return;
+          const btn = t.closest("[data-value]");
+          if (!(btn instanceof HTMLButtonElement)) return;
+          const value = btn.getAttribute("data-value") || "deportivo";
+          categoryValue.value = value;
+          categoryWrap.querySelectorAll("[data-value]").forEach((el) => {
+            el.classList.toggle("is-active", el === btn);
+          });
+        });
+      }
+
+      cancelBtn?.addEventListener("click", () => {
+        if (form instanceof HTMLFormElement) form.reset();
+        if (categoryValue instanceof HTMLInputElement) categoryValue.value = "deportivo";
+        if (categoryWrap instanceof HTMLElement) {
+          categoryWrap.querySelectorAll("[data-value]").forEach((el) => {
+            const v = el.getAttribute("data-value") || "";
+            el.classList.toggle("is-active", v === "deportivo");
+          });
+        }
+        if (fileInput instanceof HTMLInputElement) fileInput.value = "";
+        clearPreview();
+        setNote("", "");
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        setNote("", "");
+        setLoading(true);
+
+        try {
+          const name = safeName(nameInput.value);
+          const price = normalizePrice(priceInput.value);
+          const category = String(categoryValue.value || "deportivo").trim() || "deportivo";
+          const tags = parseTags(tagsInput.value);
+
+          if (!name) {
+            setNote("Completa el nombre del producto.", "error");
+            return;
+          }
+          if (!Number.isFinite(price) || price <= 0) {
+            setNote("Ingresa un precio válido.", "error");
+            return;
+          }
+          if (!selectedFile) {
+            setNote("Sube una imagen del producto.", "error");
+            return;
+          }
+
+          const path = `productos/${user.id}/${Date.now()}-${randomId()}.${fileExt(selectedFile.name)}`;
+
+          const { error: uploadError } = await supabase.storage
+            .from("productos")
+            .upload(path, selectedFile, {
+              upsert: true,
+              cacheControl: "3600",
+              contentType: selectedFile.type,
+            });
+
+          if (uploadError) {
+            setNote(uploadError.message || "No se pudo subir la imagen.", "error");
+            return;
+          }
+
+          const { data: publicUrlData } = supabase.storage.from("productos").getPublicUrl(path);
+          const imageUrl = publicUrlData?.publicUrl || null;
+          if (!imageUrl) {
+            setNote("No se pudo obtener la URL de la imagen.", "error");
+            return;
+          }
+
+          const { error: insertError } = await supabase.from("productos_catalogo").insert([
+            {
+              titulo: name,
+              precio_cop: price,
+              tipo: category,
+              tags,
+              imagen_url: imageUrl,
+              needs: ["uso-diario"],
+              colors: ["beig"],
+              sizes: [22, 23, 24, 25, 26, 27, 28, 29],
+            },
+          ]);
+
+          if (insertError) {
+            setNote(insertError.message || "No se pudo guardar el producto.", "error");
+            return;
+          }
+
+          setNote("Producto publicado.", "success");
+          form.reset();
+          if (categoryValue instanceof HTMLInputElement) categoryValue.value = "deportivo";
+          if (categoryWrap instanceof HTMLElement) {
+            categoryWrap.querySelectorAll("[data-value]").forEach((el) => {
+              const v = el.getAttribute("data-value") || "";
+              el.classList.toggle("is-active", v === "deportivo");
+            });
+          }
+          if (fileInput instanceof HTMLInputElement) fileInput.value = "";
+          clearPreview();
+        } catch (err) {
+          const msg = err && typeof err === "object" && "message" in err ? err.message : "";
+          setNote(msg || "No se pudo publicar el producto.", "error");
+        } finally {
+          setLoading(false);
+        }
+      });
+    </script>
+  </body>
+</html>
